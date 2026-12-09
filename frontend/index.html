@@ -18,6 +18,12 @@
       // Set the saved theme before the first paint (default dark), so dark mode doesn't flash light
       if ((localStorage.getItem("theme") || "dark") === "dark") document.documentElement.classList.add("dark");
     </script>
+    <style>
+      /* The dark background without waiting for any stylesheet (the dev server adds CSS late) */
+      html.dark {
+        background-color: #0d1117;
+      }
+    </style>
 
     <link rel="canonical" href="https://shahabcypher.ir/" />
 
