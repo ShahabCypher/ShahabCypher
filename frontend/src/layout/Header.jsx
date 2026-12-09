@@ -6,7 +6,7 @@ import { useTheme } from "hooks/useTheme";
 import { useMobileMenu } from "hooks/useMobileMenu";
 
 const Header = () => {
-  const { theme, toggleTheme } = useTheme();
+  const { isDark, toggleTheme } = useTheme();
   const { isOpen, toggle, close } = useMobileMenu();
 
   const navigationItems = [
@@ -80,9 +80,9 @@ const Header = () => {
         <button
           onClick={toggleTheme}
           className="hidden md:block mr-4 md:mr-10 md:ml-20 cursor-pointer transition-all duration-200 hover:scale-110 shadow-enhanced p-2 rounded-lg bg-light-gray/50 dark:bg-card-dark/50 backdrop-blur-sm"
-          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
         >
-          {theme === "dark" ? <Sun size={30} /> : <Moon size={30} />}
+          {isDark ? <Sun size={30} /> : <Moon size={30} />}
         </button>
 
         {/* Mobile Menu Button */}
@@ -123,12 +123,12 @@ const Header = () => {
                 onClick={toggleTheme}
                 className="flex items-center gap-3 text-lg cursor-pointer transition-all duration-200 hover:scale-105 text-shadow-enhanced shadow-enhanced p-3 rounded-lg bg-light-gray/50 dark:bg-card-dark/50 backdrop-blur-sm"
                 aria-label={`Switch to ${
-                  theme === "dark" ? "light" : "dark"
+                  isDark ? "light" : "dark"
                 } mode`}
               >
-                {theme === "dark" ? <Sun size={24} /> : <Moon size={24} />}
+                {isDark ? <Sun size={24} /> : <Moon size={24} />}
                 <span className="text-shadow-enhanced">
-                  {theme === "dark" ? "Light Mode" : "Dark Mode"}
+                  {isDark ? "Light Mode" : "Dark Mode"}
                 </span>
               </button>
             </div>

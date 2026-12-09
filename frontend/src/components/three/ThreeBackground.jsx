@@ -82,9 +82,8 @@ const StaticBackground = ({ isDark }) => (
 const ThreeBackground = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const containerRef = useRef();
-  const { theme } = useTheme();
+  const { isDark } = useTheme();
   const capabilities = useDeviceCapabilities();
-  const isDark = theme === "dark";
 
   // Track mouse movement for interactive effects (only on capable devices)
   useEffect(() => {

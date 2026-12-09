@@ -4,9 +4,8 @@ import { useDeviceCapabilities } from "hooks/useDeviceCapabilities";
 
 const MouseTrail = () => {
   const [particles, setParticles] = useState([]);
-  const { theme } = useTheme();
+  const { isDark } = useTheme();
   const { isLowEnd } = useDeviceCapabilities();
-  const isDark = theme === "dark";
   const animationIdRef = useRef();
   const particleIdRef = useRef(0);
   const lastMouseMoveRef = useRef(0);

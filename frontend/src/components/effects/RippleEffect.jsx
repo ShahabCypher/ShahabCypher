@@ -3,8 +3,7 @@ import { useTheme } from "hooks/useTheme";
 
 const RippleEffect = () => {
   const [ripples, setRipples] = useState([]);
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
+  const { isDark } = useTheme();
   const rippleIdRef = useState(() => ({ current: 0 }))[0];
 
   const createRipple = useCallback(
