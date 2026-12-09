@@ -1,8 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap");
 
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Logo font, self-hosted and preloaded in index.html so it is ready when the page shows (SIL Open Font License) */
+@font-face {
+  font-family: "UnifrakturMaguntia";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/unifraktur-maguntia.woff2") format("woff2");
+}
 
 @theme {
   --color-void-black: #0d1117; /* Background */
