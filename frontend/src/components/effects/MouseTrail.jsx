@@ -1,41 +1,32 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTheme } from "hooks/useTheme";
-import { useDeviceCapabilities } from "hooks/useDeviceCapabilities";
+
+// Only mounted on capable desktops (see MouseEffects), so the values are fixed
+const MAX_PARTICLES = 20;
+const THROTTLE_MS = 16;
 
 const MouseTrail = () => {
   const [particles, setParticles] = useState([]);
-  const { theme } = useTheme();
-  const { isLowEnd, isMobile } = useDeviceCapabilities();
-  const isDark = theme === "dark";
-  const containerRef = useRef();
-  const animationIdRef = useRef();
+  const { isDark } = useTheme();
   const particleIdRef = useRef(0);
   const lastMouseMoveRef = useRef(0);
 
-  // Adjust settings based on device capabilities
-  const maxParticles = isLowEnd ? 8 : 20;
-  const throttleDelay = isLowEnd ? 50 : 16; // ms
-
   // Mouse move handler with throttling
-  const handleMouseMove = useCallback(
-    (e) => {
+  useEffect(() => {
+    const handleMouseMove = (e) => {
       const now = Date.now();
-      if (now - lastMouseMoveRef.current < throttleDelay) return;
+      if (now - lastMouseMoveRef.current < THROTTLE_MS) return;
       lastMouseMoveRef.current = now;
 
-      const newX = e.clientX;
-      const newY = e.clientY;
-
-      // Create new particle
       const newParticle = {
         id: particleIdRef.current++,
-        x: newX,
-        y: newY,
-        size: Math.random() * (isLowEnd ? 4 : 6) + (isLowEnd ? 3 : 4),
+        x: e.clientX,
+        y: e.clientY,
+        size: Math.random() * 6 + 4,
         opacity: 1,
         life: 1,
-        velocityX: (Math.random() - 0.5) * (isLowEnd ? 1 : 2),
-        velocityY: (Math.random() - 0.5) * (isLowEnd ? 1 : 2),
+        velocityX: (Math.random() - 0.5) * 2,
+        velocityY: (Math.random() - 0.5) * 2,
         color:
           Math.random() > 0.5
             ? isDark
@@ -44,54 +35,43 @@ const MouseTrail = () => {
             : isDark
             ? "#34e89e"
             : "#28a745", // matrix-green / success-green
-        createdAt: Date.now(),
       };
 
-      setParticles((prev) => [...prev.slice(-maxParticles + 1), newParticle]);
-    },
-    [isDark, isLowEnd, maxParticles, throttleDelay]
-  );
+      setParticles((prev) => [...prev.slice(-MAX_PARTICLES + 1), newParticle]);
+    };
+
+    document.addEventListener("mousemove", handleMouseMove);
+    return () => document.removeEventListener("mousemove", handleMouseMove);
+  }, [isDark]);
 
   // Animation loop
   useEffect(() => {
     const animate = () => {
       setParticles((prev) =>
-        prev
-          .map((particle) => ({
-            ...particle,
-            x: particle.x + particle.velocityX,
-            y: particle.y + particle.velocityY,
-            life: particle.life - (isLowEnd ? 0.03 : 0.02),
-            opacity: particle.life,
-            size: particle.size * (isLowEnd ? 0.96 : 0.98),
-          }))
-          .filter((particle) => particle.life > 0 && particle.size > 0.5)
+        // Nothing to animate: keep the same array so React skips the render
+        prev.length
+          ? prev
+              .map((particle) => ({
+                ...particle,
+                x: particle.x + particle.velocityX,
+                y: particle.y + particle.velocityY,
+                life: particle.life - 0.02,
+                opacity: particle.life,
+                size: particle.size * 0.98,
+              }))
+              .filter((particle) => particle.life > 0 && particle.size > 0.5)
+          : prev
       );
 
-      animationIdRef.current = requestAnimationFrame(animate);
+      frame = requestAnimationFrame(animate);
     };
 
-    animationIdRef.current = requestAnimationFrame(animate);
-
-    return () => {
-      if (animationIdRef.current) {
-        cancelAnimationFrame(animationIdRef.current);
-      }
-    };
-  }, [isLowEnd]);
-
-  // Mouse event listeners
-  useEffect(() => {
-    document.addEventListener("mousemove", handleMouseMove);
-
-    return () => {
-      document.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, [handleMouseMove]);
+    let frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <div
-      ref={containerRef}
       className="fixed inset-0 pointer-events-none z-30"
       style={{ mixBlendMode: "screen" }}
     >

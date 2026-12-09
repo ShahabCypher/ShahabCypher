@@ -1,14 +1,14 @@
 import { Database, Server, Bot, Layers, Monitor } from "lucide-react";
 
-const CategorySelect = ({ selectedCategory, setSelectedCategory }) => {
-  const categories = [
-    { name: "All", icon: <Layers /> },
-    { name: "Frontend", icon: <Monitor /> },
-    { name: "Backend", icon: <Server /> },
-    { name: "Bot", icon: <Bot /> },
-    { name: "Database", icon: <Database /> },
-  ];
+const categories = [
+  { name: "All", icon: <Layers /> },
+  { name: "Frontend", icon: <Monitor /> },
+  { name: "Backend", icon: <Server /> },
+  { name: "Bot", icon: <Bot /> },
+  { name: "Database", icon: <Database /> },
+];
 
+const CategorySelect = ({ selectedCategory, setSelectedCategory }) => {
   return (
     <>
       {categories.map((category) => (

@@ -1,12 +1,12 @@
 {
   "name": "cypher-backend",
   "version": "1.0.0",
-  "description": "<div align=\"center\">",
-  "main": "index.js",
+  "description": "Contact form API for the ShahabCypher portfolio: forwards messages to a Discord webhook",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test server.test.js",
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "node --watch --env-file=.env server.js"
   },
   "repository": {
     "type": "git",
@@ -21,12 +21,10 @@
   },
   "homepage": "https://github.com/ShahabCypher/ShahabCypher#readme",
   "dependencies": {
-    "axios": "^1.11.0",
-    "cors": "^2.8.5",
-    "dotenv": "^17.2.1",
-    "express": "^5.1.0",
-    "helmet": "^8.1.0",
-    "nodemon": "^3.1.10",
-    "socks-proxy-agent": "^8.0.5"
+    "axios": "^1.22.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "helmet": "^8.3.1",
+    "socks-proxy-agent": "^10.1.0"
   }
 }

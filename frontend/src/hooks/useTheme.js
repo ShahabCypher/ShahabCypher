@@ -1,5 +1,7 @@
-import { useContext } from "react";
-import { ThemeContext } from "contexts/ThemeContext";
+import { createContext, useContext } from "react";
+
+// Lives here, not in ThemeContext.jsx, so that file only exports a component (fast refresh)
+export const ThemeContext = createContext();
 
 export const useTheme = () => {
   const context = useContext(ThemeContext);

@@ -3,9 +3,7 @@ import { FaGithub } from "react-icons/fa";
 
 const ProjectCard = ({ project }) => {
   return (
-    <div
-      key={project.id}
-      className="flex flex-col flex-shrink-0 w-80 h-[570px] bg-white/80 dark:bg-card-dark/80 backdrop-blur-md rounded-xl shadow-enhanced hover:shadow-glow-blue dark:hover:shadow-glow-cyan transition-all duration-300 group overflow-hidden border border-blight/30 dark:border-bdark/30"
+    <div className="flex flex-col flex-shrink-0 w-80 h-[570px] bg-white/80 dark:bg-card-dark/80 backdrop-blur-md rounded-xl shadow-enhanced hover:shadow-glow-blue dark:hover:shadow-glow-cyan transition-all duration-300 group overflow-hidden border border-blight/30 dark:border-bdark/30"
     >
       {/* Project Image */}
       <div className="relative overflow-hidden">

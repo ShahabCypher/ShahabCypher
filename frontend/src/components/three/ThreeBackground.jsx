@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, Suspense } from "react";
+import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Stars } from "@react-three/drei";
 
@@ -8,7 +8,7 @@ import ParticleField from "./ParticleField";
 import GeometricShapes from "./GeometricShapes";
 import CyberGrid from "./CyberGrid";
 
-const Scene = ({ mousePosition, isDark, capabilities }) => {
+const Scene = ({ capabilities }) => {
   // Adjust particle count and complexity based on device capabilities
   const particleCount = capabilities.isLowEnd
     ? 500
@@ -36,13 +36,13 @@ const Scene = ({ mousePosition, isDark, capabilities }) => {
       />
 
       {/* Main 3D elements */}
-      <ParticleField count={particleCount} mousePosition={mousePosition} />
+      <ParticleField count={particleCount} />
 
       {/* Only show complex geometry on capable devices */}
       {showGeometry && <GeometricShapes />}
 
       {/* Only show grid on non-mobile or high-end devices */}
-      {showGrid && <CyberGrid mousePosition={mousePosition} />}
+      {showGrid && <CyberGrid />}
 
       {/* Camera controls - subtle movement only */}
       <OrbitControls
@@ -56,15 +56,16 @@ const Scene = ({ mousePosition, isDark, capabilities }) => {
   );
 };
 
+const radialBackground = (isDark) =>
+  isDark
+    ? "radial-gradient(circle at center, rgba(13, 17, 23, 0.9) 0%, rgba(13, 17, 23, 1) 100%)"
+    : "radial-gradient(circle at center, rgba(246, 248, 250, 0.9) 0%, rgba(246, 248, 250, 1) 100%)";
+
 // Fallback component for devices that don't support WebGL
 const StaticBackground = ({ isDark }) => (
   <div
     className="fixed inset-0 pointer-events-none z-0"
-    style={{
-      background: isDark
-        ? "radial-gradient(circle at center, rgba(13, 17, 23, 0.9) 0%, rgba(13, 17, 23, 1) 100%)"
-        : "radial-gradient(circle at center, rgba(246, 248, 250, 0.9) 0%, rgba(246, 248, 250, 1) 100%)",
-    }}
+    style={{ background: radialBackground(isDark) }}
   >
     {/* Simple CSS animation as fallback */}
     <div
@@ -79,33 +80,9 @@ const StaticBackground = ({ isDark }) => (
   </div>
 );
 
-const ThreeBackground = ({ className = "" }) => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const containerRef = useRef();
-  const { theme } = useTheme();
+const ThreeBackground = () => {
+  const { isDark } = useTheme();
   const capabilities = useDeviceCapabilities();
-  const isDark = theme === "dark";
-
-  // Track mouse movement for interactive effects (only on capable devices)
-  useEffect(() => {
-    if (capabilities.isLowEnd) return; // Skip mouse tracking on low-end devices
-
-    const handleMouseMove = (event) => {
-      if (!containerRef.current) return;
-
-      const rect = containerRef.current.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-
-      setMousePosition({ x, y });
-    };
-
-    const container = containerRef.current;
-    if (container) {
-      container.addEventListener("mousemove", handleMouseMove);
-      return () => container.removeEventListener("mousemove", handleMouseMove);
-    }
-  }, [capabilities.isLowEnd]);
 
   // Fallback for devices without WebGL support
   if (!capabilities.supportsWebGL) {
@@ -114,13 +91,8 @@ const ThreeBackground = ({ className = "" }) => {
 
   return (
     <div
-      ref={containerRef}
-      className={`fixed inset-0 pointer-events-none z-0 ${className}`}
-      style={{
-        background: isDark
-          ? "radial-gradient(circle at center, rgba(13, 17, 23, 0.9) 0%, rgba(13, 17, 23, 1) 100%)"
-          : "radial-gradient(circle at center, rgba(246, 248, 250, 0.9) 0%, rgba(246, 248, 250, 1) 100%)",
-      }}
+      className="fixed inset-0 pointer-events-none z-0"
+      style={{ background: radialBackground(isDark) }}
     >
       <Suspense fallback={<StaticBackground isDark={isDark} />}>
         <Canvas
@@ -137,11 +109,7 @@ const ThreeBackground = ({ className = "" }) => {
           }}
           frameloop={capabilities.isLowEnd ? "demand" : "always"}
         >
-          <Scene
-            mousePosition={mousePosition}
-            isDark={isDark}
-            capabilities={capabilities}
-          />
+          <Scene capabilities={capabilities} />
         </Canvas>
       </Suspense>
 

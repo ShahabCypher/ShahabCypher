@@ -1,12 +1,12 @@
 import { ExternalLink, Globe, Bot, Coffee } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
-const HeroSection = () => {
-  const techIcons = [
-    { icon: Globe, name: "Full-Stack" },
-    { icon: Bot, name: "Bot Dev" },
-  ];
+const techIcons = [
+  { icon: <Globe size={30} />, name: "Full-Stack" },
+  { icon: <Bot size={30} />, name: "Bot Dev" },
+];
 
+const HeroSection = () => {
   return (
     <section
       id="cypher"
@@ -22,10 +22,10 @@ const HeroSection = () => {
 
         {/* Skills Icons */}
         <div className="flex items-center gap-5">
-          {techIcons.map(({ icon: Icon, name }) => (
+          {techIcons.map(({ icon, name }) => (
             <div key={name} className="flex flex-col items-center">
               <span className="bg-light-gray/80 dark:bg-card-dark/80 backdrop-blur-sm p-5 rounded-xl text-professional-blue dark:text-cyber-blue shadow-enhanced hover:shadow-glow-blue dark:hover:shadow-glow-cyan transition-all duration-300 border border-blight/30 dark:border-bdark/30 hover:bg-professional-blue hover:text-white dark:hover:bg-cyber-blue dark:hover:text-dark-gray">
-                <Icon size={30} />
+                {icon}
               </span>
               <span className="text-medium-gray dark:text-muted-gray text-xs mt-3 select-none text-shadow-enhanced">
                 {name}

@@ -1,6 +1,27 @@
 import { FaGithub, FaTelegram, FaInstagram, FaDiscord } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
 
+const links = [
+  { href: "https://github.com/ShahabCypher", Icon: FaGithub },
+  { href: "https://t.me/ShahabCypher", Icon: FaTelegram },
+  { href: "https://instagram.com/shahabcypher", Icon: FaInstagram },
+  { href: "https://discordapp.com/users/654402138700644372", Icon: FaDiscord },
+  { href: "https://x.com/ShahabCypher", Icon: BsTwitterX },
+];
+
+// Also used in the mobile menu, with different spacing
+export const SocialLinks = ({ className }) => (
+  <div
+    className={`flex items-center gap-6 text-muted-gray dark:text-medium-gray text-2xl *:hover:text-professional-blue *:dark:hover:text-cyber-blue *:transition-all *:duration-300 ${className}`}
+  >
+    {links.map(({ href, Icon }) => (
+      <a key={href} href={href} target="_blank">
+        <Icon />
+      </a>
+    ))}
+  </div>
+);
+
 const SocialIcons = ({ mobile = false }) => {
   return (
     <div className={`w-full ${mobile ? "block lg:hidden" : "hidden lg:block"}`}>
@@ -27,26 +48,7 @@ const SocialIcons = ({ mobile = false }) => {
         <p className="text-medium-gray dark:text-muted-gray font-medium">
           You can {!mobile && "also "} reach me on:
         </p>
-        <div className="flex items-center gap-6 text-muted-gray dark:text-medium-gray mt-5 text-2xl *:hover:text-professional-blue *:dark:hover:text-cyber-blue *:transition-all *:duration-300">
-          <a href="https://github.com/ShahabCypher" target="_blank">
-            <FaGithub />
-          </a>
-          <a href="https://t.me/ShahabCypher" target="_blank">
-            <FaTelegram />
-          </a>
-          <a href="https://instagram.com/shahabcypher" target="_blank">
-            <FaInstagram />
-          </a>
-          <a
-            href="https://discordapp.com/users/654402138700644372"
-            target="_blank"
-          >
-            <FaDiscord />
-          </a>
-          <a href="https://x.com/ShahabCypher" target="_blank">
-            <BsTwitterX />
-          </a>
-        </div>
+        <SocialLinks className="mt-5" />
       </div>
     </div>
   );
