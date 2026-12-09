@@ -1,6 +1,6 @@
-import { createContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
-const ThemeContext = createContext();
+import { ThemeContext } from "hooks/useTheme";
 
 const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
@@ -37,4 +37,3 @@ const ThemeProvider = ({ children }) => {
 };
 
 export default ThemeProvider;
-export { ThemeContext };

@@ -1,12 +1,12 @@
-import { useRef, useMemo } from "react";
+import { useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 const ParticleField = ({ count = 2000, mousePosition }) => {
   const points = useRef();
 
-  // Generate random particles in 3D space
-  const particlePositions = useMemo(() => {
+  // Generate random particles in 3D space, once per mount
+  const [particlePositions] = useState(() => {
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
 
@@ -39,7 +39,7 @@ const ParticleField = ({ count = 2000, mousePosition }) => {
     }
 
     return { positions, colors };
-  }, [count]);
+  });
 
   // Animation loop
   useFrame((state) => {
