@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Wireframe } from "@react-three/drei";
 import * as THREE from "three";
 
 const FloatingShape = ({

@@ -5,9 +5,8 @@ import { useDeviceCapabilities } from "hooks/useDeviceCapabilities";
 const MouseTrail = () => {
   const [particles, setParticles] = useState([]);
   const { theme } = useTheme();
-  const { isLowEnd, isMobile } = useDeviceCapabilities();
+  const { isLowEnd } = useDeviceCapabilities();
   const isDark = theme === "dark";
-  const containerRef = useRef();
   const animationIdRef = useRef();
   const particleIdRef = useRef(0);
   const lastMouseMoveRef = useRef(0);
@@ -91,7 +90,6 @@ const MouseTrail = () => {
 
   return (
     <div
-      ref={containerRef}
       className="fixed inset-0 pointer-events-none z-30"
       style={{ mixBlendMode: "screen" }}
     >

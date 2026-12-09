@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { FaGithub, FaTelegram, FaInstagram, FaDiscord } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
@@ -57,7 +56,15 @@ const Header = () => {
       <nav className="max-w-screen-2xl mx-auto flex justify-between items-center h-20 bg-white/30 dark:bg-void-black/30 backdrop-blur-md select-none transition-all duration-300">
         {/* Logo */}
         <h1 className="text-3xl font-semibold ml-4 md:ml-10 z-20 w-30 font-[UnifrakturMaguntia] tracking-wider text-shadow-glow">
-          <Link to="/">Cypher</Link>
+          <a
+            href="/"
+            onClick={(e) => {
+              // Already home: a plain click does nothing; modified clicks open a new tab
+              if (!(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) e.preventDefault();
+            }}
+          >
+            Cypher
+          </a>
         </h1>
 
         {/* Desktop Navigation */}

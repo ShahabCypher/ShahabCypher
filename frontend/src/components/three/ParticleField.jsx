@@ -1,11 +1,9 @@
 import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Points, PointMaterial } from "@react-three/drei";
 import * as THREE from "three";
 
 const ParticleField = ({ count = 2000, mousePosition }) => {
   const points = useRef();
-  const particles = useRef();
 
   // Generate random particles in 3D space
   const particlePositions = useMemo(() => {

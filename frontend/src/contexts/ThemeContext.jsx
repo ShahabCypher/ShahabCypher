@@ -15,9 +15,6 @@ const ThemeProvider = ({ children }) => {
     setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
   };
 
-  const setLightTheme = () => setTheme("light");
-  const setDarkTheme = () => setTheme("dark");
-
   useEffect(() => {
     const root = document.documentElement;
 
@@ -33,10 +30,7 @@ const ThemeProvider = ({ children }) => {
   const value = {
     theme,
     toggleTheme,
-    setLightTheme,
-    setDarkTheme,
     isDark: theme === "dark",
-    isLight: theme === "light",
   };
 
   return <ThemeContext value={value}>{children}</ThemeContext>;

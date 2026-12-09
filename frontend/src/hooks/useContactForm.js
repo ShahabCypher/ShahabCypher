@@ -133,18 +133,6 @@ const useContactForm = (onSubmit) => {
     [formData, validateForm, onSubmit]
   );
 
-  // Reset form
-  const resetForm = useCallback(() => {
-    setFormData({
-      name: "",
-      email: "",
-      message: "",
-    });
-    setErrors({});
-    setSubmitStatus(null);
-    setIsSubmitting(false);
-  }, []);
-
   return {
     formData,
     errors,
@@ -153,7 +141,6 @@ const useContactForm = (onSubmit) => {
     handleChange,
     handleBlur,
     handleSubmit,
-    resetForm,
   };
 };
 

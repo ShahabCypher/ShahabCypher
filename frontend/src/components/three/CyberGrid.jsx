@@ -2,12 +2,11 @@ import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-const CyberGrid = ({ mousePosition }) => {
-  const gridRef = useRef();
+const CyberGrid = () => {
   const materialRef = useRef();
 
   // Create grid geometry
-  const { geometry, positions } = useMemo(() => {
+  const geometry = useMemo(() => {
     const gridSize = 20;
     const divisions = 40;
     const step = gridSize / divisions;
@@ -33,7 +32,7 @@ const CyberGrid = ({ mousePosition }) => {
       new THREE.Float32BufferAttribute(positions, 3)
     );
 
-    return { geometry, positions };
+    return geometry;
   }, []);
 
   useFrame((state) => {
@@ -53,7 +52,7 @@ const CyberGrid = ({ mousePosition }) => {
 
   return (
     <group position={[0, 0, -10]} rotation={[-Math.PI / 3, 0, 0]}>
-      <line ref={gridRef} geometry={geometry}>
+      <line geometry={geometry}>
         <lineBasicMaterial
           ref={materialRef}
           color="#00d9ff"

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 import Header from "./Header";
 import Footer from "./Footer";
-import { ThreeBackground } from "components/three";
+import ThreeBackground from "components/three/ThreeBackground";
 import MouseEffects from "components/effects/MouseEffects";
 import Loader from "components/modules/Loader";
 

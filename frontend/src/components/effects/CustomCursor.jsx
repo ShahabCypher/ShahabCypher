@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useTheme } from "hooks/useTheme";
 
 const CustomCursor = () => {
@@ -7,7 +7,6 @@ const CustomCursor = () => {
   const [isPressed, setIsPressed] = useState(false);
   const { theme } = useTheme();
   const isDark = theme === "dark";
-  const cursorRef = useRef();
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -42,7 +41,6 @@ const CustomCursor = () => {
 
   return (
     <div
-      ref={cursorRef}
       className={`fixed pointer-events-none z-50 transition-opacity duration-200 ${
         isVisible ? "opacity-100" : "opacity-0"
       }`}

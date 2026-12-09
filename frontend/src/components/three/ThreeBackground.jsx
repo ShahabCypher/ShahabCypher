@@ -8,7 +8,7 @@ import ParticleField from "./ParticleField";
 import GeometricShapes from "./GeometricShapes";
 import CyberGrid from "./CyberGrid";
 
-const Scene = ({ mousePosition, isDark, capabilities }) => {
+const Scene = ({ mousePosition, capabilities }) => {
   // Adjust particle count and complexity based on device capabilities
   const particleCount = capabilities.isLowEnd
     ? 500
@@ -42,7 +42,7 @@ const Scene = ({ mousePosition, isDark, capabilities }) => {
       {showGeometry && <GeometricShapes />}
 
       {/* Only show grid on non-mobile or high-end devices */}
-      {showGrid && <CyberGrid mousePosition={mousePosition} />}
+      {showGrid && <CyberGrid />}
 
       {/* Camera controls - subtle movement only */}
       <OrbitControls
@@ -79,7 +79,7 @@ const StaticBackground = ({ isDark }) => (
   </div>
 );
 
-const ThreeBackground = ({ className = "" }) => {
+const ThreeBackground = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const containerRef = useRef();
   const { theme } = useTheme();
@@ -115,7 +115,7 @@ const ThreeBackground = ({ className = "" }) => {
   return (
     <div
       ref={containerRef}
-      className={`fixed inset-0 pointer-events-none z-0 ${className}`}
+      className="fixed inset-0 pointer-events-none z-0"
       style={{
         background: isDark
           ? "radial-gradient(circle at center, rgba(13, 17, 23, 0.9) 0%, rgba(13, 17, 23, 1) 100%)"
@@ -137,11 +137,7 @@ const ThreeBackground = ({ className = "" }) => {
           }}
           frameloop={capabilities.isLowEnd ? "demand" : "always"}
         >
-          <Scene
-            mousePosition={mousePosition}
-            isDark={isDark}
-            capabilities={capabilities}
-          />
+          <Scene mousePosition={mousePosition} capabilities={capabilities} />
         </Canvas>
       </Suspense>
 

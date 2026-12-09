@@ -5,7 +5,6 @@ export const useMobileMenu = () => {
 
   const toggle = () => setIsOpen((prev) => !prev);
   const close = () => setIsOpen(false);
-  const open = () => setIsOpen(true);
 
   useEffect(() => {
     const handleResize = () => {
@@ -38,10 +37,5 @@ export const useMobileMenu = () => {
     };
   }, [isOpen]);
 
-  return {
-    isOpen,
-    toggle,
-    close,
-    open,
-  };
+  return { isOpen, toggle, close };
 };
