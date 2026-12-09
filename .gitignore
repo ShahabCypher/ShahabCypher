@@ -31,4 +31,4 @@ dist-ssr
 .env.production.local
 
 # Local agent instructions
-CLAUDE.md
+AGENTS.md
