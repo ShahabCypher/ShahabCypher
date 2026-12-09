@@ -1,10 +1,10 @@
 {
   "name": "cypher-backend",
   "version": "1.0.0",
-  "description": "<div align=\"center\">",
-  "main": "index.js",
+  "description": "Contact form API for the ShahabCypher portfolio: forwards messages to a Discord webhook",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test server.test.js",
     "start": "node server.js",
     "dev": "node --watch --env-file=.env server.js"
   },

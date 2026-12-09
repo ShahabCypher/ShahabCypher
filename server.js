@@ -5,8 +5,17 @@ import express from "express";
 import { SocksProxyAgent } from "socks-proxy-agent";
 
 const app = express();
+// Render puts Cloudflare and its load balancer in front: the visitor is 3 hops back
+app.set("trust proxy", 3);
 app.use(helmet());
-app.use(cors());
+// CORS_ORIGINS: comma-separated allowed origins; unset allows any origin
+app.use(
+  cors({
+    origin: process.env.CORS_ORIGINS
+      ? process.env.CORS_ORIGINS.split(",").map((origin) => origin.trim())
+      : "*",
+  })
+);
 app.use(express.json());
 
 // Socks5 proxy for development test
@@ -21,7 +30,48 @@ if (process.env.PROXY === "1") {
   });
 }
 
-app.route("/api/sendMessage").post(async (req, res) => {
+// Same rules as the contact form; extra fields (old clients send userIp) are ignored
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const hasLength = (value, min, max) =>
+  typeof value === "string" &&
+  value.trim().length >= min &&
+  value.trim().length <= max;
+
+export const isValidMessage = (body) =>
+  hasLength(body?.name, 2, 50) &&
+  typeof body?.email === "string" &&
+  EMAIL_REGEX.test(body.email) &&
+  hasLength(body?.message, 10, 4000);
+
+// shortcut: in-memory fixed window per process, reset by a restart; move to a shared store if the API ever runs on more than one instance
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 15 * 60 * 1000;
+const hits = new Map(); // ip -> { count, resetAt }
+
+export const isRateLimited = (ip, now = Date.now()) => {
+  const entry = hits.get(ip);
+  if (!entry || now >= entry.resetAt) {
+    hits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return false;
+  }
+  entry.count++;
+  return entry.count > RATE_LIMIT;
+};
+
+// Drop expired windows so the map does not grow without bound
+setInterval(() => {
+  const now = Date.now();
+  for (const [ip, entry] of hits) if (now >= entry.resetAt) hits.delete(ip);
+}, RATE_WINDOW_MS).unref();
+
+app.post("/api/sendMessage", async (req, res) => {
+  // Checked first, so invalid requests count too
+  if (isRateLimited(req.ip)) {
+    return res
+      .status(429)
+      .json({ error: "Too many messages, please try again later" });
+  }
+
   try {
     const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
 
@@ -32,14 +82,9 @@ app.route("/api/sendMessage").post(async (req, res) => {
     }
 
     const body = req.body;
-    if (
-      !body.name ||
-      !body.email ||
-      !body.message ||
-      (!body.userIp && body.userIp !== null)
-    ) {
+    if (!isValidMessage(body)) {
       return res.status(400).json({
-        error: "Missing required fields: name, email, message, userIp",
+        error: "Invalid name, email or message",
       });
     }
 
@@ -48,13 +93,13 @@ app.route("/api/sendMessage").post(async (req, res) => {
       embeds: [
         {
           author: {
-            name: req.body.name,
+            name: body.name,
           },
-          title: `\`${req.body.email}\``,
-          description: req.body.message,
+          title: `\`${body.email}\``,
+          description: body.message,
           color: 55807,
           footer: {
-            text: req.body.userIp || "Sent at:",
+            text: req.ip || "Sent at:",
           },
           timestamp: new Date().toISOString(),
         },
@@ -88,6 +133,6 @@ app.get("/api/check", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
 
-app.listen(process.env.PORT, () => {
-  console.log(`Server is running on port ${process.env.PORT}`);
+export const server = app.listen(process.env.PORT, () => {
+  console.log(`Server is running on port ${server.address().port}`);
 });
