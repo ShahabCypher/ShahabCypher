@@ -3,6 +3,24 @@ import { Mail, User, MessageSquare } from "lucide-react";
 import ContactForm from "components/modules/ContactForm";
 import SocialIcons from "components/modules/SocialIcons";
 
+const features = [
+  {
+    icon: <Mail size={24} />,
+    title: "Quick Response",
+    text: "I typically respond within 24 hours",
+  },
+  {
+    icon: <User size={24} />,
+    title: "Professional Service",
+    text: "Quality work with clear communication",
+  },
+  {
+    icon: <MessageSquare size={24} />,
+    title: "Free Consultation",
+    text: "Let's discuss your project requirements",
+  },
+];
+
 const ContactSection = () => {
   return (
     <section id="contact" className="w-full pt-20 pb-10 px-4">
@@ -37,47 +55,21 @@ const ContactSection = () => {
 
             {/* Contact Features */}
             <div className="space-y-4">
-              <div className="flex items-center gap-4">
-                <div className="bg-light-gray/80 dark:bg-card-dark/80 backdrop-blur-sm p-3 rounded-xl text-professional-blue dark:text-cyber-blue transition-all duration-300 hover:bg-professional-blue hover:text-soft-white dark:hover:bg-cyber-blue dark:hover:text-dark-gray shadow-enhanced border border-blight/30 dark:border-bdark/30">
-                  <Mail size={24} />
+              {features.map(({ icon, title, text }) => (
+                <div key={title} className="flex items-center gap-4">
+                  <div className="bg-light-gray/80 dark:bg-card-dark/80 backdrop-blur-sm p-3 rounded-xl text-professional-blue dark:text-cyber-blue transition-all duration-300 hover:bg-professional-blue hover:text-soft-white dark:hover:bg-cyber-blue dark:hover:text-dark-gray shadow-enhanced border border-blight/30 dark:border-bdark/30">
+                    {icon}
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-dark-gray dark:text-soft-white text-shadow-enhanced">
+                      {title}
+                    </h4>
+                    <p className="text-sm text-medium-gray dark:text-muted-gray text-shadow-enhanced">
+                      {text}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-medium text-dark-gray dark:text-soft-white text-shadow-enhanced">
-                    Quick Response
-                  </h4>
-                  <p className="text-sm text-medium-gray dark:text-muted-gray text-shadow-enhanced">
-                    I typically respond within 24 hours
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="bg-light-gray/80 dark:bg-card-dark/80 backdrop-blur-sm p-3 rounded-xl text-professional-blue dark:text-cyber-blue transition-all duration-300 hover:bg-professional-blue hover:text-soft-white dark:hover:bg-cyber-blue dark:hover:text-dark-gray shadow-enhanced border border-blight/30 dark:border-bdark/30">
-                  <User size={24} />
-                </div>
-                <div>
-                  <h4 className="font-medium text-dark-gray dark:text-soft-white text-shadow-enhanced">
-                    Professional Service
-                  </h4>
-                  <p className="text-sm text-medium-gray dark:text-muted-gray text-shadow-enhanced">
-                    Quality work with clear communication
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="bg-light-gray/80 dark:bg-card-dark/80 backdrop-blur-sm p-3 rounded-xl text-professional-blue dark:text-cyber-blue transition-all duration-300 hover:bg-professional-blue hover:text-soft-white dark:hover:bg-cyber-blue dark:hover:text-dark-gray shadow-enhanced border border-blight/30 dark:border-bdark/30">
-                  <MessageSquare size={24} />
-                </div>
-                <div>
-                  <h4 className="font-medium text-dark-gray dark:text-soft-white text-shadow-enhanced">
-                    Free Consultation
-                  </h4>
-                  <p className="text-sm text-medium-gray dark:text-muted-gray text-shadow-enhanced">
-                    Let's discuss your project requirements
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
             <SocialIcons />
           </div>

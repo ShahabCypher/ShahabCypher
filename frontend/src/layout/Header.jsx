@@ -1,61 +1,51 @@
 import { Moon, Sun, Menu, X } from "lucide-react";
-import { FaGithub, FaTelegram, FaInstagram, FaDiscord } from "react-icons/fa";
-import { BsTwitterX } from "react-icons/bs";
 
 import { useTheme } from "hooks/useTheme";
 import { useMobileMenu } from "hooks/useMobileMenu";
+import { SocialLinks } from "components/modules/SocialIcons";
+
+const navigationItems = [
+  { to: "#cypher", label: "Cypher" },
+  { to: "#stack", label: "Tech Stack" },
+  { to: "#projects", label: "Projects" },
+  { to: "#contact", label: "Contact" },
+];
+
+const handleSmoothScroll = (e, targetId) => {
+  e.preventDefault();
+  const element = document.querySelector(targetId);
+  if (!element) return;
+
+  // The first section scrolls to the very top; the rest stop 20px above
+  const top =
+    targetId === "#cypher"
+      ? 0
+      : element.getBoundingClientRect().top + window.scrollY - 20;
+  window.scrollTo({ top, behavior: "smooth" });
+};
+
+const NavLink = ({ to, label, onClick }) => (
+  <a
+    href={to}
+    onClick={(e) => {
+      handleSmoothScroll(e, to);
+      if (onClick) onClick();
+    }}
+    className="hover:text-professional-blue dark:hover:text-cyber-blue block py-2 md:py-0 transition-all duration-300"
+  >
+    {label}
+  </a>
+);
 
 const Header = () => {
   const { isDark, toggleTheme } = useTheme();
   const { isOpen, toggle, close } = useMobileMenu();
 
-  const navigationItems = [
-    { to: "#cypher", label: "Cypher" },
-    { to: "#stack", label: "Tech Stack" },
-    { to: "#projects", label: "Projects" },
-    { to: "#contact", label: "Contact" },
-  ];
-
-  const handleSmoothScroll = (e, targetId) => {
-    e.preventDefault();
-    const element = document.querySelector(targetId);
-    if (element) {
-      if (targetId === "#cypher") {
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth",
-        });
-      } else {
-        const elementRect = element.getBoundingClientRect();
-        const absoluteElementTop = elementRect.top + window.scrollY;
-        const middle = absoluteElementTop - 20;
-
-        window.scrollTo({
-          top: middle,
-          behavior: "smooth",
-        });
-      }
-    }
-  };
-
-  const NavLink = ({ to, label, onClick }) => (
-    <a
-      href={to}
-      onClick={(e) => {
-        handleSmoothScroll(e, to);
-        if (onClick) onClick();
-      }}
-      className="hover:text-professional-blue dark:hover:text-cyber-blue block py-2 md:py-0 transition-all duration-300"
-    >
-      {label}
-    </a>
-  );
-
   return (
     <header className="fixed top-0 w-full z-50 h-20 shadow-backdrop backdrop-blur-md border-b border-blight/50 dark:border-bdark/50">
       <nav className="max-w-screen-2xl mx-auto flex justify-between items-center h-20 bg-white/30 dark:bg-void-black/30 backdrop-blur-md select-none transition-all duration-300">
         {/* Logo */}
-        <h1 className="text-3xl font-semibold ml-4 md:ml-10 z-20 w-30 font-[UnifrakturMaguntia] tracking-wider text-shadow-glow">
+        <div className="text-3xl font-semibold ml-4 md:ml-10 z-20 w-30 font-[UnifrakturMaguntia] tracking-wider text-shadow-glow">
           <a
             href="/"
             onClick={(e) => {
@@ -65,7 +55,7 @@ const Header = () => {
           >
             Cypher
           </a>
-        </h1>
+        </div>
 
         {/* Desktop Navigation */}
         <ul className="hidden md:flex gap-10 items-center text-lg">
@@ -144,26 +134,7 @@ const Header = () => {
 
             <div className="mt-10 w-full self-center">
               <div className="border-t border-blight dark:border-bdark w-full h-1 "></div>
-              <div className="flex items-center justify-center gap-6 text-muted-gray dark:text-medium-gray mt-10 text-2xl *:hover:text-professional-blue *:dark:hover:text-cyber-blue *:transition-all *:duration-300">
-                <a href="https://github.com/ShahabCypher" target="_blank">
-                  <FaGithub />
-                </a>
-                <a href="https://t.me/ShahabCypher" target="_blank">
-                  <FaTelegram />
-                </a>
-                <a href="https://instagram.com/shahabcypher" target="_blank">
-                  <FaInstagram />
-                </a>
-                <a
-                  href="https://discordapp.com/users/654402138700644372"
-                  target="_blank"
-                >
-                  <FaDiscord />
-                </a>
-                <a href="https://x.com/ShahabCypher" target="_blank">
-                  <BsTwitterX />
-                </a>
-              </div>
+              <SocialLinks className="justify-center mt-10" />
             </div>
           </div>
         </div>

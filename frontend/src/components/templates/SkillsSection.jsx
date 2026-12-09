@@ -11,12 +11,12 @@ const SkillsSection = () => {
       id="stack"
       className="flex flex-col items-center justify-center pt-25 w-full max-w-screen-2xl"
     >
-      <h1 className="text-4xl lg:text-5xl font-bold text-shadow-glow">
+      <h2 className="text-4xl lg:text-5xl font-bold text-shadow-glow">
         My{" "}
         <span className="bg-gradient-to-r from-professional-blue to-success-green dark:from-cyber-blue dark:to-matrix-green bg-clip-text text-transparent text-shadow-none">
           Tech Stack
         </span>
-      </h1>
+      </h2>
       <p className="text-medium-gray dark:text-muted-gray text-center text-sm lg:text-base px-5 mt-5 text-shadow-enhanced">
         Expert in modern web development, API design, and automation systems -
         delivering solutions that scale from MVP to enterprise.
