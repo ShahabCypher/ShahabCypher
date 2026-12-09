@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-const ParticleField = ({ count = 2000, mousePosition }) => {
+const ParticleField = ({ count }) => {
   const points = useRef();
 
   // Generate random particles in 3D space, once per mount
@@ -55,17 +55,15 @@ const ParticleField = ({ count = 2000, mousePosition }) => {
       positions[i3 + 1] += Math.sin(time + i * 0.01) * 0.002;
       positions[i3] += Math.cos(time + i * 0.005) * 0.001;
 
-      // Mouse interaction effect
-      if (mousePosition) {
-        const dx = mousePosition.x * 10 - positions[i3];
-        const dy = mousePosition.y * 10 - positions[i3 + 1];
-        const distance = Math.sqrt(dx * dx + dy * dy);
+      // Pull particles within 3 units of the centre toward it
+      const dx = -positions[i3];
+      const dy = -positions[i3 + 1];
+      const distance = Math.sqrt(dx * dx + dy * dy);
 
-        if (distance < 3) {
-          const force = (3 - distance) / 3;
-          positions[i3] += dx * force * 0.01;
-          positions[i3 + 1] += dy * force * 0.01;
-        }
+      if (distance < 3) {
+        const force = (3 - distance) / 3;
+        positions[i3] += dx * force * 0.01;
+        positions[i3 + 1] += dy * force * 0.01;
       }
 
       // Wrap particles around the scene

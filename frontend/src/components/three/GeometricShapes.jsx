@@ -31,66 +31,58 @@ const FloatingShape = ({
   );
 };
 
-const GeometricShapes = () => {
-  const shapes = [
-    {
-      position: [-8, 2, -5],
-      geometry: new THREE.OctahedronGeometry(1),
-      rotationSpeed: { x: 0.01, y: 0.02, z: 0 },
-      scale: 1.5,
-      color: "#00d9ff", // cyber-blue
-    },
-    {
-      position: [6, -3, -3],
-      geometry: new THREE.IcosahedronGeometry(1),
-      rotationSpeed: { x: 0.02, y: 0.01, z: 0.01 },
-      scale: 1,
-      color: "#34e89e", // matrix-green
-    },
-    {
-      position: [-4, -2, -8],
-      geometry: new THREE.TetrahedronGeometry(1),
-      rotationSpeed: { x: 0.015, y: 0.025, z: 0.005 },
-      scale: 1.2,
-      color: "#00d9ff",
-    },
-    {
-      position: [8, 4, -6],
-      geometry: new THREE.DodecahedronGeometry(1),
-      rotationSpeed: { x: 0.008, y: 0.015, z: 0.012 },
-      scale: 0.8,
-      color: "#34e89e",
-    },
-    {
-      position: [0, 5, -4],
-      geometry: new THREE.OctahedronGeometry(1),
-      rotationSpeed: { x: 0.012, y: 0.008, z: 0.02 },
-      scale: 1.3,
-      color: "#00ffff", // light cyan
-    },
-    {
-      position: [-6, 1, -2],
-      geometry: new THREE.IcosahedronGeometry(1),
-      rotationSpeed: { x: 0.01, y: 0.03, z: 0.005 },
-      scale: 0.9,
-      color: "#34e89e",
-    },
-  ];
+// Module scope: geometries are built once, not on every render
+const shapes = [
+  {
+    position: [-8, 2, -5],
+    geometry: new THREE.OctahedronGeometry(1),
+    rotationSpeed: { x: 0.01, y: 0.02, z: 0 },
+    scale: 1.5,
+    color: "#00d9ff", // cyber-blue
+  },
+  {
+    position: [6, -3, -3],
+    geometry: new THREE.IcosahedronGeometry(1),
+    rotationSpeed: { x: 0.02, y: 0.01, z: 0.01 },
+    scale: 1,
+    color: "#34e89e", // matrix-green
+  },
+  {
+    position: [-4, -2, -8],
+    geometry: new THREE.TetrahedronGeometry(1),
+    rotationSpeed: { x: 0.015, y: 0.025, z: 0.005 },
+    scale: 1.2,
+    color: "#00d9ff",
+  },
+  {
+    position: [8, 4, -6],
+    geometry: new THREE.DodecahedronGeometry(1),
+    rotationSpeed: { x: 0.008, y: 0.015, z: 0.012 },
+    scale: 0.8,
+    color: "#34e89e",
+  },
+  {
+    position: [0, 5, -4],
+    geometry: new THREE.OctahedronGeometry(1),
+    rotationSpeed: { x: 0.012, y: 0.008, z: 0.02 },
+    scale: 1.3,
+    color: "#00ffff", // light cyan
+  },
+  {
+    position: [-6, 1, -2],
+    geometry: new THREE.IcosahedronGeometry(1),
+    rotationSpeed: { x: 0.01, y: 0.03, z: 0.005 },
+    scale: 0.9,
+    color: "#34e89e",
+  },
+];
 
-  return (
-    <group>
-      {shapes.map((shape, index) => (
-        <FloatingShape
-          key={index}
-          position={shape.position}
-          geometry={shape.geometry}
-          rotationSpeed={shape.rotationSpeed}
-          scale={shape.scale}
-          color={shape.color}
-        />
-      ))}
-    </group>
-  );
-};
+const GeometricShapes = () => (
+  <group>
+    {shapes.map((shape, index) => (
+      <FloatingShape key={index} {...shape} />
+    ))}
+  </group>
+);
 
 export default GeometricShapes;

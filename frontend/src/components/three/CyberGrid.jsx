@@ -44,10 +44,9 @@ const CyberGrid = () => {
     const pulseIntensity = 0.3 + Math.sin(time * 0.5) * 0.2;
     materialRef.current.opacity = pulseIntensity;
 
-    // Color shifting
+    // Color shifting, in place: no new Color per frame
     const hue = (time * 0.1) % 1;
-    const color = new THREE.Color().setHSL(hue * 0.3 + 0.5, 1, 0.5);
-    materialRef.current.color = color;
+    materialRef.current.color.setHSL(hue * 0.3 + 0.5, 1, 0.5);
   });
 
   return (
