@@ -1,6 +1,9 @@
 import { ExternalLink, Globe, Bot, Coffee } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
+// Counted from 2019, when the journey started
+const yearsOfExperience = new Date().getFullYear() - 2019;
+
 const techIcons = [
   { icon: <Globe size={30} />, name: "Full-Stack" },
   { icon: <Bot size={30} />, name: "Bot Dev" },
@@ -60,7 +63,7 @@ const HeroSection = () => {
               <div className="px-4 md:px-6 py-2 md:py-3 bg-gradient-to-r from-professional-blue/20 to-success-green/20 dark:from-cyber-blue/20 dark:to-matrix-green/20 backdrop-blur-md border border-success-green/30 dark:border-matrix-green/30 rounded-xl shadow-enhanced">
                 <div className="flex items-center gap-3">
                   <div className="text-2xl md:text-3xl font-bold text-shadow-enhanced">
-                    5+
+                    {yearsOfExperience}+
                   </div>
                   <div className="text-left">
                     <div className="text-professional-blue dark:text-cyber-blue font-semibold text-sm md:text-base text-shadow-enhanced">

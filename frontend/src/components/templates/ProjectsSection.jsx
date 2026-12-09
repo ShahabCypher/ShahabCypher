@@ -7,7 +7,7 @@ const projects = [
     id: 1,
     title: "Sunrise Property",
     description:
-      "Sunrise Property is a full-stack web application that allows users to browse luxary coastal properties.",
+      "Sunrise Property is a full-stack web application that allows users to browse luxury coastal properties.",
     category: "Full-Stack",
     technologies: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
     image: "projects/sunrise-property.png",
@@ -24,7 +24,7 @@ const projects = [
     id: 2,
     title: "Weather App",
     description:
-      "A weather app with with openweathermap api and account system.",
+      "A weather app with OpenWeatherMap API and account system.",
     category: "Full-Stack",
     technologies: ["React", "Node.js", "MongoDB", "OpenWeatherMap API"],
     image: "projects/weather-app.png",
