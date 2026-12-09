@@ -38,9 +38,6 @@
     0 0 0 1px rgba(255, 255, 255, 0.05);
   --shadow-backdrop-dark: 0 8px 32px rgba(0, 0, 0, 0.3),
     0 0 0 1px rgba(255, 255, 255, 0.02);
-
-  /* Breakpoints */
-  --breakpoint-tab: 950px;
 }
 
 :root {
@@ -126,17 +123,4 @@ body {
 
 .shadow-glow-cyan {
   box-shadow: var(--shadow-glow-cyan);
-}
-
-/* Animation for fallback background */
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.2;
-    transform: translateX(-100%);
-  }
-  50% {
-    opacity: 0.4;
-    transform: translateX(100%);
-  }
 }
