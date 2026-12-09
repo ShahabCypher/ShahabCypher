@@ -42,7 +42,8 @@ const CategorySkills = ({ selectedCategory }) => {
               // One svg: 30px below lg, 60px from lg (the classes beat the size attribute)
               <Icon size={30} color={color} className="lg:block lg:w-15 lg:h-15" />
             ) : (
-              <img src="/icons/python.svg" className="w-8 h-8 lg:w-15 lg:h-15" />
+              // Decorative: the skill name is written next to it
+              <img src="/icons/python.svg" alt="" className="w-8 h-8 lg:w-15 lg:h-15" />
             )}
           </div>
           <span className="text-sm lg:text-base lg:font-medium lg:mt-2 text-shadow-enhanced">

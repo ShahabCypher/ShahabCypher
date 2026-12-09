@@ -2,11 +2,11 @@ import { FaGithub, FaTelegram, FaInstagram, FaDiscord } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
 
 const links = [
-  { href: "https://github.com/ShahabCypher", Icon: FaGithub },
-  { href: "https://t.me/ShahabCypher", Icon: FaTelegram },
-  { href: "https://instagram.com/shahabcypher", Icon: FaInstagram },
-  { href: "https://discordapp.com/users/654402138700644372", Icon: FaDiscord },
-  { href: "https://x.com/ShahabCypher", Icon: BsTwitterX },
+  { href: "https://github.com/ShahabCypher", label: "GitHub", Icon: FaGithub },
+  { href: "https://t.me/ShahabCypher", label: "Telegram", Icon: FaTelegram },
+  { href: "https://instagram.com/shahabcypher", label: "Instagram", Icon: FaInstagram },
+  { href: "https://discordapp.com/users/654402138700644372", label: "Discord", Icon: FaDiscord },
+  { href: "https://x.com/ShahabCypher", label: "X", Icon: BsTwitterX },
 ];
 
 // Also used in the mobile menu, with different spacing
@@ -14,8 +14,8 @@ export const SocialLinks = ({ className }) => (
   <div
     className={`flex items-center gap-6 text-muted-gray dark:text-medium-gray text-2xl *:hover:text-professional-blue *:dark:hover:text-cyber-blue *:transition-all *:duration-300 ${className}`}
   >
-    {links.map(({ href, Icon }) => (
-      <a key={href} href={href} target="_blank">
+    {links.map(({ href, label, Icon }) => (
+      <a key={href} href={href} target="_blank" aria-label={label}>
         <Icon />
       </a>
     ))}

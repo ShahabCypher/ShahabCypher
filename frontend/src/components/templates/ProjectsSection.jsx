@@ -118,6 +118,7 @@ const ProjectsSection = () => {
         {/* Desktop Navigation Buttons */}
         <button
           onClick={() => scroll(-340)}
+          aria-label="Scroll projects left"
           className="hidden lg:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 items-center justify-center w-12 h-12 bg-white dark:bg-card-dark rounded-full shadow-base shadow-gray-400 dark:shadow-white hover:bg-professional-blue dark:hover:bg-cyber-blue hover:text-white dark:hover:text-dark-gray transition-all duration-300 text-professional-blue dark:text-cyber-blue"
         >
           <ChevronLeft size={24} />
@@ -125,6 +126,7 @@ const ProjectsSection = () => {
 
         <button
           onClick={() => scroll(340)}
+          aria-label="Scroll projects right"
           className="hidden lg:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 items-center justify-center w-12 h-12 bg-white dark:bg-card-dark rounded-full shadow-base shadow-gray-400 dark:shadow-white hover:bg-professional-blue dark:hover:bg-cyber-blue hover:text-white dark:hover:text-dark-gray transition-all duration-300 text-professional-blue dark:text-cyber-blue"
         >
           <ChevronRight size={24} />
