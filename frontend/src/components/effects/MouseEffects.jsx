@@ -4,7 +4,7 @@ import RippleEffect from "./RippleEffect";
 import CustomCursor from "./CustomCursor";
 
 const MouseEffects = () => {
-  const { isMobile, isLowEnd } = useDeviceCapabilities();
+  const { isMobile, isLowEnd, prefersReducedMotion } = useDeviceCapabilities();
 
   // Skip all effects on mobile for performance and UX
   if (isMobile) return null;
@@ -15,10 +15,10 @@ const MouseEffects = () => {
       <CustomCursor />
 
       {/* Particle trail - only on high-end devices */}
-      {!isLowEnd && <MouseTrail />}
+      {!isLowEnd && !prefersReducedMotion && <MouseTrail />}
 
       {/* Click ripples */}
-      <RippleEffect />
+      {!prefersReducedMotion && <RippleEffect />}
     </div>
   );
 };

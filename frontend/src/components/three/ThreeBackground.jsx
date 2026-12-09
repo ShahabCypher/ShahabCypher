@@ -49,7 +49,7 @@ const Scene = ({ capabilities }) => {
         enableZoom={false}
         enablePan={false}
         enableRotate={false}
-        autoRotate
+        autoRotate={!capabilities.prefersReducedMotion}
         autoRotateSpeed={0.2}
       />
     </>
@@ -107,7 +107,12 @@ const ThreeBackground = () => {
             min: capabilities.isLowEnd ? 0.3 : 0.5,
             max: capabilities.isLowEnd ? 0.7 : 1,
           }}
-          frameloop={capabilities.isLowEnd ? "demand" : "always"}
+          // "demand" with no auto-rotate draws one still frame
+          frameloop={
+            capabilities.isLowEnd || capabilities.prefersReducedMotion
+              ? "demand"
+              : "always"
+          }
         >
           <Scene capabilities={capabilities} />
         </Canvas>

@@ -12,6 +12,10 @@ const supportsWebGL = !!(
 const devicePixelRatio = window.devicePixelRatio || 1;
 const hardwareConcurrency = navigator.hardwareConcurrency || 4;
 const deviceMemory = navigator.deviceMemory || 4; // GB
+// shortcut: read once per load like the rest, so changing the OS setting applies on the next reload (the CSS side reacts at once)
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
 const capabilities = {
   isLowEnd:
@@ -22,6 +26,7 @@ const capabilities = {
   isMobile,
   supportsWebGL,
   devicePixelRatio,
+  prefersReducedMotion,
 };
 
 export const useDeviceCapabilities = () => capabilities;

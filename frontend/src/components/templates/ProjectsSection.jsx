@@ -91,7 +91,7 @@ const ProjectsSection = () => {
   const scrollContainerRef = useRef(null);
 
   const scroll = (left) =>
-    scrollContainerRef.current?.scrollBy({ left, behavior: "smooth" });
+    scrollContainerRef.current?.scrollBy({ left });
 
   const scrollWidth = window.innerWidth > 1024 ? 160 : 40;
 
@@ -135,7 +135,7 @@ const ProjectsSection = () => {
         {/* Projects Container */}
         <div
           ref={scrollContainerRef}
-          className="w-full overflow-x-auto scrollbar-hide lg:scrollbar-hide"
+          className="w-full overflow-x-auto scroll-smooth scrollbar-hide lg:scrollbar-hide"
           style={{ scrollbarWidth: "none" }}
         >
           <div

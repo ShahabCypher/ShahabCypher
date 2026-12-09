@@ -71,6 +71,22 @@ body {
   background: transparent;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+/* Respect the OS "reduce motion" setting: no animations, transitions or smooth scrolling */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Custom cursor styles */
 body {
   cursor: none !important;

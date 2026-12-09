@@ -21,7 +21,7 @@ const handleSmoothScroll = (e, targetId) => {
     targetId === "#cypher"
       ? 0
       : element.getBoundingClientRect().top + window.scrollY - 20;
-  window.scrollTo({ top, behavior: "smooth" });
+  window.scrollTo({ top });
 };
 
 const NavLink = ({ to, label, onClick }) => (
