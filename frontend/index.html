@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="icons/cypher.ico" />
     <title>Cypher</title>
+    <script>
+      // Set the saved theme before the first paint (default dark), so dark mode doesn't flash light
+      if ((localStorage.getItem("theme") || "dark") === "dark") document.documentElement.classList.add("dark");
+    </script>
 
     <link rel="canonical" href="https://shahabcypher.ir/" />
   </head>
