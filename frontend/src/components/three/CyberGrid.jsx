@@ -51,7 +51,8 @@ const CyberGrid = () => {
 
   return (
     <group position={[0, 0, -10]} rotation={[-Math.PI / 3, 0, 0]}>
-      <line geometry={geometry}>
+      {/* Each pair of points is its own segment: a clean grid, half the segments of one joined line */}
+      <lineSegments geometry={geometry}>
         <lineBasicMaterial
           ref={materialRef}
           color="#00d9ff"
@@ -59,7 +60,7 @@ const CyberGrid = () => {
           opacity={0.2}
           blending={THREE.AdditiveBlending}
         />
-      </line>
+      </lineSegments>
     </group>
   );
 };
