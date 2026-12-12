@@ -17,7 +17,7 @@ const HeroSection = () => {
       className="flex flex-col lg:flex-row items-center lg:justify-around pt-4 lg:pt-6 w-full max-w-screen-2xl relative z-10"
     >
       <div className="flex flex-col justify-center items-center w-full lg:w-2/5">
-        <h1 className="text-6xl lg:text-7xl font-bold mt-6 mb-8 lg:my-0 select-none text-shadow-glow">
+        <h1 className="text-6xl lg:text-7xl font-bold mt-6 mb-8 lg:mt-0 lg:mb-15 select-none text-shadow-glow">
           I'm{" "}
           <span className="bg-gradient-to-r from-professional-blue to-success-green dark:from-cyber-blue dark:to-matrix-green bg-clip-text text-transparent font-[UnifrakturMaguntia] tracking-wider text-shadow-none">
             Cypher
