@@ -9,7 +9,7 @@ const SkillsSection = () => {
   return (
     <section
       id="stack"
-      className="flex flex-col items-center justify-center pt-25 scroll-mt-5 w-full max-w-screen-2xl"
+      className="flex flex-col items-center justify-center pt-20 lg:pt-24 scroll-mt-5 w-full max-w-screen-2xl"
     >
       <h2 className="text-4xl lg:text-5xl font-bold text-shadow-glow">
         My{" "}

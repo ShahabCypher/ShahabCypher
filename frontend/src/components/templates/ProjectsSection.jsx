@@ -98,7 +98,7 @@ const ProjectsSection = () => {
   return (
     <section
       id="projects"
-      className="flex flex-col items-center justify-center pt-25 scroll-mt-5 w-full max-w-screen-2xl overflow-hidden"
+      className="flex flex-col items-center justify-center pt-20 lg:pt-24 scroll-mt-5 w-full max-w-screen-2xl overflow-hidden"
     >
       {/* Header */}
       <div className="text-center mb-10">
