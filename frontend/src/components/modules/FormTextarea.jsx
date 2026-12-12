@@ -1,33 +1,29 @@
-const FormTextarea = ({ label, error, ...props }) => {
+import FormField from "components/modules/FormField";
+
+const MAX_MESSAGE_LENGTH = 4000;
+
+const FormTextarea = ({ value = "", ...props }) => {
+  const length = value.length;
+  const isOverLimit = length > MAX_MESSAGE_LENGTH;
+
   return (
-    <div className="w-full">
-      <label
-        htmlFor={props.name}
-        className="block text-sm font-medium text-dark-gray dark:text-soft-white mb-2"
-      >
-        {label}
-      </label>
-
-      <textarea
-        id={props.name}
-        {...props}
-        className={`
-          w-full px-4 py-3 rounded-xl
-          bg-light-gray dark:bg-card-dark
-          border border-blight dark:border-bdark
-          text-dark-gray dark:text-soft-white
-          placeholder-medium-gray dark:placeholder-muted-gray
-          focus:outline-none focus:ring-2 focus:ring-professional-blue dark:focus:ring-cyber-blue
-          focus:border-transparent
-          transition-all duration-300
-          resize-none
-          disabled:opacity-50 disabled:cursor-not-allowed
-          ${error ? "ring-2 ring-red-500 border-red-500" : ""}
-        `}
-      />
-
-      {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
-    </div>
+    <FormField
+      as="textarea"
+      value={value}
+      className="resize-none"
+      hint={
+        <span
+          className={`text-xs ${
+            isOverLimit
+              ? "text-red-500 font-medium"
+              : "text-medium-gray dark:text-muted-gray"
+          }`}
+        >
+          {length} / {MAX_MESSAGE_LENGTH}
+        </span>
+      }
+      {...props}
+    />
   );
 };
 
