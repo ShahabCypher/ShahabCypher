@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Moon, Sun, Menu, X } from "lucide-react";
 
 import { useTheme } from "hooks/useTheme";
@@ -40,106 +41,159 @@ const NavLink = ({ to, label, onClick }) => (
 const Header = () => {
   const { isDark, toggleTheme } = useTheme();
   const { isOpen, toggle, close } = useMobileMenu();
+  const menuButtonRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const drawerRef = useRef(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      wasOpenRef.current = true;
+      closeButtonRef.current?.focus();
+
+      const handleTabKey = (event) => {
+        if (event.key !== "Tab" || !drawerRef.current) return;
+        const focusable = drawerRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      };
+
+      document.addEventListener("keydown", handleTabKey);
+      return () => document.removeEventListener("keydown", handleTabKey);
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      menuButtonRef.current?.focus();
+    }
+  }, [isOpen]);
 
   return (
-    <header className="fixed top-0 w-full z-50 h-20 shadow-backdrop backdrop-blur-md border-b border-blight/50 dark:border-bdark/50">
-      <nav className="max-w-screen-2xl mx-auto flex justify-between items-center h-20 bg-white/30 dark:bg-void-black/30 backdrop-blur-md select-none transition-all duration-300">
-        {/* Logo */}
-        <div className="text-3xl font-semibold ml-4 md:ml-10 z-20 w-30 font-[UnifrakturMaguntia] tracking-wider text-shadow-glow">
-          <a
-            href="/"
-            onClick={(e) => {
-              // Already home: a plain click does nothing; modified clicks open a new tab
-              if (!(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) e.preventDefault();
-            }}
+    <>
+      <header className="fixed top-0 w-full z-40 h-20 shadow-backdrop backdrop-blur-md border-b border-blight/50 dark:border-bdark/50">
+        <nav className="max-w-screen-2xl mx-auto flex justify-between items-center h-20 bg-white/30 dark:bg-void-black/30 backdrop-blur-md select-none transition-all duration-300">
+          {/* Logo */}
+          <div className="text-3xl font-semibold ml-4 md:ml-10 z-20 w-30 font-[UnifrakturMaguntia] tracking-wider text-shadow-glow">
+            <a
+              href="/"
+              onClick={(e) => {
+                // Already home: a plain click does nothing; modified clicks open a new tab
+                if (!(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) e.preventDefault();
+              }}
+            >
+              Cypher
+            </a>
+          </div>
+
+          {/* Desktop Navigation */}
+          <ul className="hidden md:flex gap-10 items-center text-lg">
+            {navigationItems.map(({ to, label }) => (
+              <li key={to} className="text-shadow-enhanced">
+                <NavLink to={to} label={label} />
+              </li>
+            ))}
+          </ul>
+
+          {/* Desktop Theme Toggle */}
+          <button
+            onClick={toggleTheme}
+            className="hidden md:block mr-4 md:mr-10 md:ml-20 cursor-pointer transition-all duration-200 hover:scale-110 shadow-enhanced p-2 rounded-lg bg-light-gray/50 dark:bg-card-dark/50 backdrop-blur-sm"
+            aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
           >
-            Cypher
-          </a>
-        </div>
+            {isDark ? <Sun size={30} /> : <Moon size={30} />}
+          </button>
 
-        {/* Desktop Navigation */}
-        <ul className="hidden md:flex gap-10 items-center text-lg">
-          {navigationItems.map(({ to, label }) => (
-            <li key={to} className="text-shadow-enhanced">
-              <NavLink to={to} label={label} />
-            </li>
-          ))}
-        </ul>
+          {/* Mobile Menu Button */}
+          <button
+            ref={menuButtonRef}
+            onClick={toggle}
+            className="md:hidden mr-4 p-2 cursor-pointer transition-all duration-200 hover:scale-110 shadow-enhanced rounded-lg bg-light-gray/50 dark:bg-card-dark/50 backdrop-blur-sm"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation-drawer"
+          >
+            <Menu size={24} />
+          </button>
+        </nav>
+      </header>
 
-        {/* Desktop Theme Toggle */}
-        <button
-          onClick={toggleTheme}
-          className="hidden md:block mr-4 md:mr-10 md:ml-20 cursor-pointer transition-all duration-200 hover:scale-110 shadow-enhanced p-2 rounded-lg bg-light-gray/50 dark:bg-card-dark/50 backdrop-blur-sm"
-          aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-        >
-          {isDark ? <Sun size={30} /> : <Moon size={30} />}
-        </button>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={toggle}
-          className={`md:hidden mr-4 p-2 transition-all duration-200 hover:scale-110 shadow-enhanced rounded-lg bg-light-gray/50 dark:bg-card-dark/50 backdrop-blur-sm ${
-            isOpen ? "z-60" : "z-0"
-          }`}
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-
-        {/* Mobile Menu Overlay */}
-        {isOpen && (
-          <div
-            className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 h-screen md:hidden"
-            onClick={close}
-            aria-hidden="true"
-          />
-        )}
-
-        {/* Mobile Navigation Menu */}
+      {/* Mobile Menu Overlay */}
+      {isOpen && (
         <div
-          className={`
+          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-50 h-screen md:hidden"
+          onClick={close}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Mobile Navigation Menu */}
+      <div
+        id="mobile-navigation-drawer"
+        ref={drawerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+        className={`
           fixed top-0 right-0 h-screen w-80 max-w-[85vw]
-        bg-white dark:bg-void-black
+          bg-white dark:bg-void-black
           transform transition-transform duration-300 ease-in-out z-50
           md:hidden shadow-backdrop border-l border-blight/50 dark:border-bdark/50
           ${isOpen ? "translate-x-0" : "translate-x-full"}
         `}
-        >
-          <div className="flex flex-col h-full pt-24 px-6 relative">
-            {/* Mobile Theme Toggle */}
-            <div className="pt-7 absolute top-0">
-              <button
-                onClick={toggleTheme}
-                className="flex items-center gap-3 text-lg cursor-pointer transition-all duration-200 hover:scale-105 text-shadow-enhanced shadow-enhanced p-3 rounded-lg bg-light-gray/50 dark:bg-card-dark/50 backdrop-blur-sm"
-                aria-label={`Switch to ${
-                  isDark ? "light" : "dark"
-                } mode`}
-              >
-                {isDark ? <Sun size={24} /> : <Moon size={24} />}
-                <span className="text-shadow-enhanced">
-                  {isDark ? "Light Mode" : "Dark Mode"}
-                </span>
-              </button>
-            </div>
+      >
+        <div className="flex flex-col h-full pt-5 px-6 overflow-y-auto">
+          {/* Drawer Top Row */}
+          <div className="flex items-center justify-between pb-8">
+            <button
+              onClick={toggleTheme}
+              className="flex items-center gap-3 text-lg cursor-pointer transition-all duration-200 hover:scale-105 text-shadow-enhanced shadow-enhanced p-3 rounded-lg bg-light-gray/50 dark:bg-card-dark/50 backdrop-blur-sm"
+              aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+            >
+              {isDark ? <Sun size={24} /> : <Moon size={24} />}
+              <span className="text-shadow-enhanced">
+                {isDark ? "Light Mode" : "Dark Mode"}
+              </span>
+            </button>
 
-            {/* Mobile Navigation Links */}
-            <ul className="flex flex-col gap-6 text-lg">
-              {navigationItems.map(({ to, label }) => (
-                <li key={to} className="text-shadow-enhanced">
-                  <NavLink to={to} label={label} onClick={close} />
-                </li>
-              ))}
-            </ul>
+            <button
+              ref={closeButtonRef}
+              onClick={close}
+              className="p-2 cursor-pointer transition-all duration-200 hover:scale-110 shadow-enhanced rounded-lg bg-light-gray/50 dark:bg-card-dark/50 backdrop-blur-sm"
+              aria-label="Close menu"
+            >
+              <X size={24} />
+            </button>
+          </div>
 
-            <div className="mt-10 w-full self-center">
-              <div className="border-t border-blight dark:border-bdark w-full h-1 "></div>
-              <SocialLinks className="justify-center mt-10" />
-            </div>
+          {/* Mobile Navigation Links */}
+          <ul className="flex flex-col gap-6 text-lg">
+            {navigationItems.map(({ to, label }) => (
+              <li key={to} className="text-shadow-enhanced">
+                <NavLink to={to} label={label} onClick={close} />
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10 w-full self-center">
+            <div className="border-t border-blight dark:border-bdark w-full h-1"></div>
+            <SocialLinks className="justify-center mt-10" />
           </div>
         </div>
-      </nav>
-    </header>
+      </div>
+    </>
   );
 };
 

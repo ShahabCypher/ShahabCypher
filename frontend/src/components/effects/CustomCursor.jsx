@@ -40,7 +40,7 @@ const CustomCursor = () => {
 
   return (
     <div
-      className={`fixed pointer-events-none z-50 transition-opacity duration-200 ${
+      className={`fixed pointer-events-none z-[70] transition-opacity duration-200 ${
         isVisible ? "opacity-100" : "opacity-0"
       }`}
       style={{
