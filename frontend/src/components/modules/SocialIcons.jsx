@@ -12,7 +12,7 @@ const links = [
 // Also used in the mobile menu, with different spacing
 export const SocialLinks = ({ className }) => (
   <div
-    className={`flex items-center gap-6 text-muted-gray dark:text-medium-gray text-2xl *:hover:text-professional-blue *:dark:hover:text-cyber-blue *:transition-all *:duration-300 ${className}`}
+    className={`flex items-center gap-6 text-medium-gray dark:text-muted-gray text-2xl *:hover:text-professional-blue *:dark:hover:text-cyber-blue *:transition-all *:duration-300 ${className}`}
   >
     {links.map(({ href, label, Icon }) => (
       <a key={href} href={href} target="_blank" aria-label={label}>

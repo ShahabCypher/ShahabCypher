@@ -41,7 +41,7 @@ const HeroSection = () => {
         <div className="flex items-center justify-center gap-4 mt-10 mb-15 lg:mb-0 w-full">
           <a
             href="#projects"
-            className="flex items-center gap-2 bg-success-green/90 dark:bg-matrix-green/90 backdrop-blur-sm text-white dark:text-dark-gray p-3 rounded-xl shadow-enhanced hover:shadow-glow-blue dark:hover:shadow-glow-cyan transition-all duration-300 hover:scale-105 border border-success-green/30 dark:border-matrix-green/30"
+            className="flex items-center gap-2 bg-success-green dark:bg-matrix-green/90 backdrop-blur-sm text-white dark:text-dark-gray p-3 rounded-xl shadow-enhanced hover:shadow-glow-blue dark:hover:shadow-glow-cyan transition-all duration-300 hover:scale-105 border border-success-green/30 dark:border-matrix-green/30"
           >
             <ExternalLink size={30} /> My Projects
           </a>
@@ -57,7 +57,7 @@ const HeroSection = () => {
 
       <div className="w-full lg:w-3/5">
         <div className="flex justify-center items-center">
-          <div className="h-fit w-[90%] bg-light-gray/70 dark:bg-white/5 backdrop-blur-md border border-blight/50 dark:border-white/10 rounded-2xl p-5 hover:bg-white/10 hover:border-cyan-400/30 transition-all duration-300 shadow-backdrop">
+          <div className="h-fit w-[90%] bg-light-gray/70 dark:bg-white/5 backdrop-blur-md border border-blight/50 dark:border-white/10 rounded-2xl p-5 hover:bg-light-gray/90 dark:hover:bg-white/10 hover:border-professional-blue/40 dark:hover:border-cyan-400/30 transition-all duration-300 shadow-backdrop">
             {/* Experience Badge */}
             <div className="flex items-center gap-3 md:gap-4 mb-6 select-none">
               <div className="px-4 md:px-6 py-2 md:py-3 bg-gradient-to-r from-professional-blue/20 to-success-green/20 dark:from-cyber-blue/20 dark:to-matrix-green/20 backdrop-blur-md border border-success-green/30 dark:border-matrix-green/30 rounded-xl shadow-enhanced">
@@ -75,7 +75,7 @@ const HeroSection = () => {
                   </div>
                 </div>
               </div>
-              <Coffee className="w-6 h-6 md:w-8 md:h-8 text-amber-400 animate-pulse drop-shadow-lg" />
+              <Coffee className="w-6 h-6 md:w-8 md:h-8 text-amber-600 dark:text-amber-400 animate-pulse drop-shadow-lg" />
             </div>
 
             {/* About Text */}
