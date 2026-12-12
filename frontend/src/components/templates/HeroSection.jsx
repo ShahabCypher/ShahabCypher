@@ -64,14 +64,14 @@ const HeroSection = () => {
             <div className="flex items-center gap-3 md:gap-4 mb-6 select-none">
               <div className="px-4 md:px-6 py-2 md:py-3 bg-gradient-to-r from-professional-blue/20 to-success-green/20 dark:from-cyber-blue/20 dark:to-matrix-green/20 backdrop-blur-md border border-success-green/30 dark:border-matrix-green/30 rounded-xl shadow-enhanced">
                 <div className="flex items-center gap-3">
-                  <div className="text-2xl md:text-3xl font-bold text-shadow-enhanced">
+                  <div className="text-2xl md:text-3xl font-bold">
                     {yearsOfExperience}+
                   </div>
                   <div className="text-left">
-                    <div className="text-professional-blue dark:text-cyber-blue font-semibold text-sm md:text-base text-shadow-enhanced">
+                    <div className="text-professional-blue dark:text-cyber-blue font-semibold text-sm md:text-base">
                       Years
                     </div>
-                    <div className="text-xs md:text-sm text-medium-gray dark:text-white text-shadow-enhanced">
+                    <div className="text-xs md:text-sm text-medium-gray dark:text-white">
                       Experience
                     </div>
                   </div>
@@ -82,25 +82,25 @@ const HeroSection = () => {
 
             {/* About Text */}
             <div className="space-y-4 text-dark-gray dark:text-gray-300 text-sm md:text-base leading-relaxed">
-              <p className="text-shadow-enhanced">
-                <span className="text-professional-blue dark:text-cyber-blue font-mono text-shadow-enhanced">
+              <p>
+                <span className="text-professional-blue dark:text-cyber-blue font-mono">
                   // Journey started 2019
                 </span>
               </p>
-              <p className="pl-0 lg:pl-3 text-shadow-enhanced">
+              <p className="pl-0 lg:pl-3">
                 I discovered development through Discord's bot ecosystem in
                 2019, where I built custom automation solutions for communities.
                 What began as solving server management challenges evolved into
                 a
-                <span className="text-success-green dark:text-matrix-green font-semibold text-shadow-enhanced">
+                <span className="text-success-green dark:text-matrix-green font-semibold">
                   {" "}
                   comprehensive full-stack skillset
                 </span>
                 .
               </p>
-              <p className="pl-0 lg:pl-3 text-shadow-enhanced">
+              <p className="pl-0 lg:pl-3">
                 Today, I build{" "}
-                <span className="text-professional-blue dark:text-cyber-blue font-semibold text-shadow-enhanced">
+                <span className="text-professional-blue dark:text-cyber-blue font-semibold">
                   scalable MERN applications
                 </span>{" "}
                 and deliver end-to-end solutions for businesses. My approach
@@ -108,24 +108,24 @@ const HeroSection = () => {
                 every project meets both functional requirements and user
                 expectations.
               </p>
-              <p className="pl-0 lg:pl-3 text-shadow-enhanced">
+              <p className="pl-0 lg:pl-3">
                 I specialize in building{" "}
-                <span className="text-success-green dark:text-matrix-green font-semibold text-shadow-enhanced">
+                <span className="text-success-green dark:text-matrix-green font-semibold">
                   modern web applications
                 </span>
                 ,{" "}
-                <span className="text-professional-blue dark:text-cyber-blue font-semibold text-shadow-enhanced">
+                <span className="text-professional-blue dark:text-cyber-blue font-semibold">
                   API integrations
                 </span>
                 , and custom automation tools. I build solutions ranging from
                 startup MVPs to enterprise-level systems, always focusing on{" "}
-                <span className="text-dark-gray dark:text-white font-semibold text-shadow-enhanced">
+                <span className="text-dark-gray dark:text-white font-semibold">
                   clean code and optimal performance
                 </span>
                 .
               </p>
-              <p className="text-shadow-enhanced">
-                <span className="text-professional-blue dark:text-cyber-blue font-mono text-shadow-enhanced">
+              <p>
+                <span className="text-professional-blue dark:text-cyber-blue font-mono">
                   // Always learning, always building
                 </span>
               </p>
@@ -133,7 +133,7 @@ const HeroSection = () => {
 
             {/* Current Tech Stack */}
             <div className="mt-6 p-4 bg-gradient-to-r from-success-green/10 to-professional-blue/10 dark:from-cyber-blue/10 dark:to-matrix-green/10 border border-success-green/20 dark:border-matrix-green/20 rounded-xl shadow-enhanced backdrop-blur-sm">
-              <p className="text-sm text-success-green dark:text-matrix-green flex items-center gap-2 text-shadow-enhanced">
+              <p className="text-sm text-success-green dark:text-matrix-green flex items-center gap-2">
                 <span className="w-2 h-2 bg-success-green dark:bg-matrix-green rounded-full animate-pulse shadow-lg"></span>
                 Currently working with: MERN Stack
               </p>

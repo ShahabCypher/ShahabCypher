@@ -8,6 +8,8 @@ const FloatingShape = ({
   rotationSpeed,
   scale = 1,
   color,
+  lightColor,
+  isDark,
 }) => {
   const mesh = useRef();
 
@@ -26,7 +28,12 @@ const FloatingShape = ({
   return (
     <mesh ref={mesh} position={position} scale={scale}>
       <primitive object={geometry} />
-      <meshBasicMaterial color={color} transparent opacity={0.3} wireframe />
+      <meshBasicMaterial
+        color={isDark ? color : lightColor}
+        transparent
+        opacity={isDark ? 0.3 : 0.35}
+        wireframe
+      />
     </mesh>
   );
 };
@@ -39,6 +46,7 @@ const shapes = [
     rotationSpeed: { x: 0.01, y: 0.02, z: 0 },
     scale: 1.5,
     color: "#00d9ff", // cyber-blue
+    lightColor: "#0366d6",
   },
   {
     position: [6, -3, -3],
@@ -46,6 +54,7 @@ const shapes = [
     rotationSpeed: { x: 0.02, y: 0.01, z: 0.01 },
     scale: 1,
     color: "#34e89e", // matrix-green
+    lightColor: "#1e7e34",
   },
   {
     position: [-4, -2, -8],
@@ -53,6 +62,7 @@ const shapes = [
     rotationSpeed: { x: 0.015, y: 0.025, z: 0.005 },
     scale: 1.2,
     color: "#00d9ff",
+    lightColor: "#0366d6",
   },
   {
     position: [8, 4, -6],
@@ -60,6 +70,7 @@ const shapes = [
     rotationSpeed: { x: 0.008, y: 0.015, z: 0.012 },
     scale: 0.8,
     color: "#34e89e",
+    lightColor: "#1e7e34",
   },
   {
     position: [0, 5, -4],
@@ -67,6 +78,7 @@ const shapes = [
     rotationSpeed: { x: 0.012, y: 0.008, z: 0.02 },
     scale: 1.3,
     color: "#00ffff", // light cyan
+    lightColor: "#0891b2",
   },
   {
     position: [-6, 1, -2],
@@ -74,13 +86,14 @@ const shapes = [
     rotationSpeed: { x: 0.01, y: 0.03, z: 0.005 },
     scale: 0.9,
     color: "#34e89e",
+    lightColor: "#1e7e34",
   },
 ];
 
-const GeometricShapes = () => (
+const GeometricShapes = ({ isDark }) => (
   <group>
     {shapes.map((shape, index) => (
-      <FloatingShape key={index} {...shape} />
+      <FloatingShape key={index} {...shape} isDark={isDark} />
     ))}
   </group>
 );

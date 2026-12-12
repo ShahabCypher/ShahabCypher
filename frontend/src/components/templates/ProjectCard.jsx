@@ -27,16 +27,16 @@ const ProjectCard = ({ project }) => {
       <div className="flex flex-col flex-grow p-6">
         {/* Title and Category */}
         <div className="mb-4">
-          <h3 className="font-bold text-lg text-dark-gray dark:text-soft-white group-hover:text-professional-blue dark:group-hover:text-cyber-blue transition-colors mb-1 text-shadow-enhanced">
+          <h3 className="font-bold text-lg text-dark-gray dark:text-soft-white group-hover:text-professional-blue dark:group-hover:text-cyber-blue transition-colors mb-1">
             {project.title}
           </h3>
-          <span className="text-xs text-medium-gray dark:text-muted-gray uppercase tracking-wide text-shadow-enhanced">
+          <span className="text-xs text-medium-gray dark:text-muted-gray uppercase tracking-wide">
             {project.category}
           </span>
         </div>
 
         {/* Description */}
-        <p className="text-sm text-medium-gray dark:text-muted-gray leading-relaxed mb-4 text-shadow-enhanced">
+        <p className="text-sm text-medium-gray dark:text-muted-gray leading-relaxed mb-4">
           {project.description}
         </p>
 

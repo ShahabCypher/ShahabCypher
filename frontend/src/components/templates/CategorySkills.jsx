@@ -52,7 +52,7 @@ const CategorySkills = ({ selectedCategory }) => {
               <img src="/icons/python.svg" alt="" className="w-8 h-8 lg:w-15 lg:h-15" />
             )}
           </div>
-          <span className="text-sm lg:text-base lg:font-medium lg:mt-2 text-shadow-enhanced">
+          <span className="text-sm lg:text-base lg:font-medium lg:mt-2">
             {name}
           </span>
         </div>

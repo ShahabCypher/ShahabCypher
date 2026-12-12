@@ -34,7 +34,7 @@ const MouseTrail = () => {
               : "#0366d6" // cyber-blue / professional-blue
             : isDark
             ? "#34e89e"
-            : "#28a745", // matrix-green / success-green
+            : "#1e7e34", // matrix-green / success-green
       };
 
       setParticles((prev) => [...prev.slice(-MAX_PARTICLES + 1), newParticle]);
@@ -44,36 +44,37 @@ const MouseTrail = () => {
     return () => document.removeEventListener("mousemove", handleMouseMove);
   }, [isDark]);
 
-  // Animation loop
+  // Animation loop: only runs while particles are active
+  const hasParticles = particles.length > 0;
   useEffect(() => {
+    if (!hasParticles) return;
+
+    let frame;
     const animate = () => {
       setParticles((prev) =>
-        // Nothing to animate: keep the same array so React skips the render
-        prev.length
-          ? prev
-              .map((particle) => ({
-                ...particle,
-                x: particle.x + particle.velocityX,
-                y: particle.y + particle.velocityY,
-                life: particle.life - 0.02,
-                opacity: particle.life,
-                size: particle.size * 0.98,
-              }))
-              .filter((particle) => particle.life > 0 && particle.size > 0.5)
-          : prev
+        prev
+          .map((particle) => ({
+            ...particle,
+            x: particle.x + particle.velocityX,
+            y: particle.y + particle.velocityY,
+            life: particle.life - 0.02,
+            opacity: particle.life,
+            size: particle.size * 0.98,
+          }))
+          .filter((particle) => particle.life > 0 && particle.size > 0.5)
       );
 
       frame = requestAnimationFrame(animate);
     };
 
-    let frame = requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [hasParticles]);
 
   return (
     <div
       className="fixed inset-0 pointer-events-none z-30"
-      style={{ mixBlendMode: "screen" }}
+      style={{ mixBlendMode: isDark ? "screen" : "normal" }}
     >
       {/* Trail particles */}
       {particles.map((particle) => (

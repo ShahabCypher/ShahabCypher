@@ -8,7 +8,7 @@ import ParticleField from "./ParticleField";
 import GeometricShapes from "./GeometricShapes";
 import CyberGrid from "./CyberGrid";
 
-const Scene = ({ capabilities }) => {
+const Scene = ({ capabilities, isDark }) => {
   // Adjust particle count and complexity based on device capabilities
   const particleCount = capabilities.isLowEnd
     ? 500
@@ -24,25 +24,27 @@ const Scene = ({ capabilities }) => {
       <ambientLight intensity={0.3} />
       <pointLight position={[10, 10, 10]} intensity={0.5} />
 
-      {/* Background stars for depth - reduced on low-end devices */}
-      <Stars
-        radius={100}
-        depth={50}
-        count={capabilities.isLowEnd ? 500 : 1000}
-        factor={4}
-        saturation={0}
-        fade
-        speed={0.5}
-      />
+      {/* Background stars for depth - dark mode only so they don't wash out on light backgrounds */}
+      {isDark && (
+        <Stars
+          radius={100}
+          depth={50}
+          count={capabilities.isLowEnd ? 500 : 1000}
+          factor={4}
+          saturation={0}
+          fade
+          speed={0.5}
+        />
+      )}
 
       {/* Main 3D elements */}
-      <ParticleField count={particleCount} />
+      <ParticleField count={particleCount} isDark={isDark} />
 
       {/* Only show complex geometry on capable devices */}
-      {showGeometry && <GeometricShapes />}
+      {showGeometry && <GeometricShapes isDark={isDark} />}
 
       {/* Only show grid on non-mobile or high-end devices */}
-      {showGrid && <CyberGrid />}
+      {showGrid && <CyberGrid isDark={isDark} />}
 
       {/* Camera controls - subtle movement only */}
       <OrbitControls
@@ -114,7 +116,7 @@ const ThreeBackground = () => {
               : "always"
           }
         >
-          <Scene capabilities={capabilities} />
+          <Scene capabilities={capabilities} isDark={isDark} />
         </Canvas>
       </Suspense>
 

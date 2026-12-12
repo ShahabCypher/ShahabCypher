@@ -1,9 +1,10 @@
-import { useRef, useMemo } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useRef, useMemo, useEffect } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
-const CyberGrid = () => {
+const CyberGrid = ({ isDark }) => {
   const materialRef = useRef();
+  const invalidate = useThree((state) => state.invalidate);
 
   // Create grid geometry
   const geometry = useMemo(() => {
@@ -35,18 +36,33 @@ const CyberGrid = () => {
     return geometry;
   }, []);
 
+  useEffect(() => {
+    if (materialRef.current) {
+      materialRef.current.color.set(isDark ? "#00d9ff" : "#0366d6");
+      materialRef.current.opacity = isDark ? 0.25 : 0.2;
+      materialRef.current.needsUpdate = true;
+    }
+    invalidate();
+  }, [isDark, invalidate]);
+
   useFrame((state) => {
     if (!materialRef.current) return;
 
     const time = state.clock.getElapsedTime();
 
     // Pulsing effect
-    const pulseIntensity = 0.3 + Math.sin(time * 0.5) * 0.2;
+    const pulseIntensity = isDark
+      ? 0.3 + Math.sin(time * 0.5) * 0.2
+      : 0.18 + Math.sin(time * 0.5) * 0.08;
     materialRef.current.opacity = pulseIntensity;
 
     // Color shifting, in place: no new Color per frame
     const hue = (time * 0.1) % 1;
-    materialRef.current.color.setHSL(hue * 0.3 + 0.5, 1, 0.5);
+    if (isDark) {
+      materialRef.current.color.setHSL(hue * 0.3 + 0.5, 1, 0.5);
+    } else {
+      materialRef.current.color.setHSL(hue * 0.2 + 0.52, 0.85, 0.35);
+    }
   });
 
   return (
@@ -55,10 +71,10 @@ const CyberGrid = () => {
       <lineSegments geometry={geometry}>
         <lineBasicMaterial
           ref={materialRef}
-          color="#00d9ff"
+          color={isDark ? "#00d9ff" : "#0366d6"}
           transparent
           opacity={0.2}
-          blending={THREE.AdditiveBlending}
+          blending={isDark ? THREE.AdditiveBlending : THREE.NormalBlending}
         />
       </lineSegments>
     </group>

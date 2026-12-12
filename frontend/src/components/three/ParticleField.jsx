@@ -1,9 +1,33 @@
-import { useRef, useState } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useRef, useState, useEffect } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
-const ParticleField = ({ count }) => {
+const fillParticleColors = (colors, count, isDark) => {
+  for (let i = 0; i < count; i++) {
+    const i3 = i * 3;
+    const choice = (i * 0.6180339887) % 1;
+    if (choice < 0.4) {
+      // Blue
+      colors[i3] = isDark ? 0 : 0.01;
+      colors[i3 + 1] = isDark ? 0.85 : 0.4;
+      colors[i3 + 2] = isDark ? 1 : 0.84;
+    } else if (choice < 0.7) {
+      // Green
+      colors[i3] = isDark ? 0.2 : 0.12;
+      colors[i3 + 1] = isDark ? 0.9 : 0.5;
+      colors[i3 + 2] = isDark ? 0.6 : 0.2;
+    } else {
+      // Cyan / Teal
+      colors[i3] = isDark ? 0.6 : 0.03;
+      colors[i3 + 1] = isDark ? 1 : 0.57;
+      colors[i3 + 2] = isDark ? 1 : 0.7;
+    }
+  }
+};
+
+const ParticleField = ({ count, isDark }) => {
   const points = useRef();
+  const invalidate = useThree((state) => state.invalidate);
 
   // Generate random particles in 3D space, once per mount
   const [particlePositions] = useState(() => {
@@ -17,29 +41,20 @@ const ParticleField = ({ count }) => {
       positions[i3] = (Math.random() - 0.5) * 20;
       positions[i3 + 1] = (Math.random() - 0.5) * 20;
       positions[i3 + 2] = (Math.random() - 0.5) * 10;
-
-      // Cyber-themed colors (blue to cyan to green)
-      const colorChoice = Math.random();
-      if (colorChoice < 0.4) {
-        // Cyber blue
-        colors[i3] = 0;
-        colors[i3 + 1] = 0.85;
-        colors[i3 + 2] = 1;
-      } else if (colorChoice < 0.7) {
-        // Matrix green
-        colors[i3] = 0.2;
-        colors[i3 + 1] = 0.9;
-        colors[i3 + 2] = 0.6;
-      } else {
-        // Light cyan
-        colors[i3] = 0.6;
-        colors[i3 + 1] = 1;
-        colors[i3 + 2] = 1;
-      }
     }
+
+    fillParticleColors(colors, count, isDark);
 
     return { positions, colors };
   });
+
+  useEffect(() => {
+    if (!points.current) return;
+    const colorAttr = points.current.geometry.attributes.color;
+    fillParticleColors(colorAttr.array, count, isDark);
+    colorAttr.needsUpdate = true;
+    invalidate();
+  }, [count, isDark, invalidate]);
 
   // Animation loop
   useFrame((state) => {
@@ -96,8 +111,8 @@ const ParticleField = ({ count }) => {
         size={0.05}
         vertexColors
         transparent
-        opacity={0.6}
-        blending={THREE.AdditiveBlending}
+        opacity={isDark ? 0.6 : 0.75}
+        blending={isDark ? THREE.AdditiveBlending : THREE.NormalBlending}
       />
     </points>
   );

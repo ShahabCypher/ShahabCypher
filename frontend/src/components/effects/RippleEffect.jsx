@@ -6,33 +6,34 @@ const RippleEffect = () => {
   const { isDark } = useTheme();
   const rippleIdRef = useRef(0);
 
-  // Animation loop for ripples
+  // Animation loop: only runs while ripples are active
+  const hasRipples = ripples.length > 0;
   useEffect(() => {
+    if (!hasRipples) return;
+
+    let frame;
     const animateRipples = () => {
       setRipples((prev) =>
-        // Nothing to animate: keep the same array so React skips the render
-        prev.length
-          ? prev
-              .map((ripple) => {
-                const age = Date.now() - ripple.timestamp;
-                const progress = age / 1000; // 1 second duration
+        prev
+          .map((ripple) => {
+            const age = Date.now() - ripple.timestamp;
+            const progress = age / 1000; // 1 second duration
 
-                return {
-                  ...ripple,
-                  size: progress * 300, // Max size 300px
-                  opacity: Math.max(0, 0.8 - progress),
-                };
-              })
-              .filter((ripple) => ripple.opacity > 0)
-          : prev
+            return {
+              ...ripple,
+              size: progress * 300, // Max size 300px
+              opacity: Math.max(0, 0.8 - progress),
+            };
+          })
+          .filter((ripple) => ripple.opacity > 0)
       );
 
       frame = requestAnimationFrame(animateRipples);
     };
 
-    let frame = requestAnimationFrame(animateRipples);
+    frame = requestAnimationFrame(animateRipples);
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [hasRipples]);
 
   // Click event listener
   useEffect(() => {
