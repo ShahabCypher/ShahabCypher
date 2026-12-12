@@ -1,9 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Moon, Sun, Menu, X } from "lucide-react";
 
 import { useTheme } from "hooks/useTheme";
 import { useMobileMenu } from "hooks/useMobileMenu";
 import { SocialLinks } from "components/modules/SocialIcons";
+import { scrollToSection } from "../utils/scroll";
 
 const navigationItems = [
   { to: "#cypher", label: "Cypher" },
@@ -12,27 +13,20 @@ const navigationItems = [
   { to: "#contact", label: "Contact" },
 ];
 
-const handleSmoothScroll = (e, targetId) => {
-  e.preventDefault();
-  const element = document.querySelector(targetId);
-  if (!element) return;
-
-  // The first section scrolls to the very top; the rest stop 20px above
-  const top =
-    targetId === "#cypher"
-      ? 0
-      : element.getBoundingClientRect().top + window.scrollY - 20;
-  window.scrollTo({ top });
-};
-
-const NavLink = ({ to, label, onClick }) => (
+const NavLink = ({ to, label, isActive, onSelect, onClick }) => (
   <a
     href={to}
+    aria-current={isActive ? "location" : undefined}
     onClick={(e) => {
-      handleSmoothScroll(e, to);
+      scrollToSection(e, to);
+      onSelect(to);
       if (onClick) onClick();
     }}
-    className="hover:text-professional-blue dark:hover:text-cyber-blue block py-2 md:py-0 transition-all duration-300"
+    className={`block py-2 md:py-1 transition-all duration-300 border-b-2 ${
+      isActive
+        ? "text-professional-blue dark:text-cyber-blue border-professional-blue dark:border-cyber-blue font-medium"
+        : "border-transparent hover:text-professional-blue dark:hover:text-cyber-blue"
+    }`}
   >
     {label}
   </a>
@@ -41,10 +35,52 @@ const NavLink = ({ to, label, onClick }) => (
 const Header = () => {
   const { isDark, toggleTheme } = useTheme();
   const { isOpen, toggle, close } = useMobileMenu();
+  const [activeSection, setActiveSection] = useState("#cypher");
   const menuButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
   const drawerRef = useRef(null);
   const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    const sectionIds = navigationItems.map((item) => item.to.slice(1));
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (!elements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActiveSection(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.25, 0.5] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    const handleScrollBounds = () => {
+      if (window.scrollY < 80) {
+        setActiveSection("#cypher");
+      } else if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        setActiveSection("#contact");
+      }
+    };
+
+    window.addEventListener("scroll", handleScrollBounds, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScrollBounds);
+    };
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
@@ -82,14 +118,23 @@ const Header = () => {
   return (
     <>
       <header className="fixed top-0 w-full z-40 h-20 shadow-backdrop backdrop-blur-md border-b border-blight/50 dark:border-bdark/50">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-professional-blue dark:focus:bg-cyber-blue focus:text-white dark:focus:text-dark-gray focus:font-medium focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <nav className="max-w-screen-2xl mx-auto flex justify-between items-center h-20 bg-white/30 dark:bg-void-black/30 backdrop-blur-md select-none transition-all duration-300">
           {/* Logo */}
           <div className="text-3xl font-semibold ml-4 md:ml-10 z-20 w-30 font-[UnifrakturMaguntia] tracking-wider text-shadow-glow">
             <a
-              href="/"
+              href="#cypher"
+              aria-label="Cypher, back to top"
               onClick={(e) => {
-                // Already home: a plain click does nothing; modified clicks open a new tab
-                if (!(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) e.preventDefault();
+                if (!(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) {
+                  scrollToSection(e, "#cypher");
+                  setActiveSection("#cypher");
+                }
               }}
             >
               Cypher
@@ -100,7 +145,12 @@ const Header = () => {
           <ul className="hidden md:flex gap-10 items-center text-lg">
             {navigationItems.map(({ to, label }) => (
               <li key={to} className="text-shadow-enhanced">
-                <NavLink to={to} label={label} />
+                <NavLink
+                  to={to}
+                  label={label}
+                  isActive={activeSection === to}
+                  onSelect={setActiveSection}
+                />
               </li>
             ))}
           </ul>
@@ -182,7 +232,13 @@ const Header = () => {
           <ul className="flex flex-col gap-6 text-lg">
             {navigationItems.map(({ to, label }) => (
               <li key={to} className="text-shadow-enhanced">
-                <NavLink to={to} label={label} onClick={close} />
+                <NavLink
+                  to={to}
+                  label={label}
+                  isActive={activeSection === to}
+                  onSelect={setActiveSection}
+                  onClick={close}
+                />
               </li>
             ))}
           </ul>

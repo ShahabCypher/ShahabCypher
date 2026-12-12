@@ -1,5 +1,6 @@
-import { ExternalLink, Globe, Bot, Coffee } from "lucide-react";
+import { ArrowDown, Globe, Bot, Coffee } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import { scrollToSection } from "../../utils/scroll";
 
 // Counted from 2019, when the journey started
 const yearsOfExperience = new Date().getFullYear() - 2019;
@@ -41,9 +42,10 @@ const HeroSection = () => {
         <div className="flex items-center justify-center gap-4 mt-10 mb-15 lg:mb-0 w-full">
           <a
             href="#projects"
+            onClick={(e) => scrollToSection(e, "#projects")}
             className="flex items-center gap-2 bg-success-green dark:bg-matrix-green/90 backdrop-blur-sm text-white dark:text-dark-gray p-3 rounded-xl shadow-enhanced hover:shadow-glow-blue dark:hover:shadow-glow-cyan transition-all duration-300 hover:scale-105 border border-success-green/30 dark:border-matrix-green/30"
           >
-            <ExternalLink size={30} /> My Projects
+            <ArrowDown size={22} /> My Projects
           </a>
           <a
             href="https://github.com/ShahabCypher"

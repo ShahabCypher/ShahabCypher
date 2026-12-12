@@ -23,7 +23,7 @@ const features = [
 
 const ContactSection = () => {
   return (
-    <section id="contact" className="w-full pt-20 pb-10 px-4">
+    <section id="contact" className="w-full pt-20 pb-10 px-4 scroll-mt-5">
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">

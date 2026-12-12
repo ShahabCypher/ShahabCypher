@@ -16,7 +16,7 @@ const Layout = ({ children }) => {
       <MouseEffects />
 
       <Header />
-      <main className="flex-grow flex flex-col items-center max-w-screen mx-auto mt-20 relative z-10">
+      <main id="main-content" className="flex-grow flex flex-col items-center max-w-screen mx-auto mt-20 relative z-10">
         {children}
       </main>
       <Footer />
