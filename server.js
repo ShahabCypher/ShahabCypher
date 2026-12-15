@@ -8,6 +8,11 @@ const app = express();
 // Render puts Cloudflare and its load balancer in front: the visitor is 3 hops back
 app.set("trust proxy", 3);
 app.use(helmet());
+// Keep API responses out of search engines too
+app.use((req, res, next) => {
+  res.set("X-Robots-Tag", "noindex, nofollow");
+  next();
+});
 // CORS_ORIGINS: comma-separated allowed origins; unset allows any origin
 app.use(
   cors({
